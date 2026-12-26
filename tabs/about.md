@@ -58,9 +58,7 @@ img: ":about.jpg"
 
 ## Academic Interests
 
-- **Economics**: Monetary economics, Information economics, Development economics 
-- **Business**: Valuation theory, Executive Compensation 
-- **Food**: What is a healthy and tasty food?
+Empirical Asset Pricing · International Finance
 
 ## Programming Languages
 

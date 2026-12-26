@@ -47,6 +47,16 @@ page_data:
 
         In the backtests, CVaR tended to fall relative to an equal-weighted portfolio. Risk reductions were most pronounced in financials and IT for regulatory events, and in semiconductors and financials for geopolitical events. The CVaR estimates relied on a normality assumption and limited data early in the sample. Applying transaction fees to portfolio value may also have overstated trading costs.
 
+        ## How sectors reacted
+
+        We compared Japan’s July 2019 removal of Korea from its preferential trade list, the June 2020 demolition of the inter-Korean liaison office and the May 2021 partial resumption of short selling. In the first case, the auto indicator rose while telecommunications and financials fell. After geopolitical shocks, GAP moved sharply in most sectors except healthcare and generally reverted within two to three weeks. Regulatory changes took longer to register. Semiconductors and financials were particularly sensitive to short-selling and pension-fund events.
+
+        ## From risk estimates to holdings
+
+        Aligning trading calendars and listing histories reduced one example dataset from 5,386 observations to 2,472. A further 250-trading-day rolling window would have left little history for early events, so we estimated CVaR cumulatively from the available history. We updated sector weights by multiplying each prior weight by (1 + GAP), then allocated holdings within selected sectors to reduce average losses in the tail. Semiconductor holdings showed the clearest improvement around political events. In the periods tested, intervals of at least a week worked better than rebalancing every few days.
+
+        *Source: third Y-FoRM presentation, pp. 13–22 and 25–36.*
+
     - type: id_yform
       project_name: "Structuring Equity-Linked Securities with Exotic Options"
       project_excerpt: "In my final Y-FoRM project, we used digital and barrier options to design equity-linked securities (ELS) for different risk profiles."
@@ -63,6 +73,22 @@ page_data:
 
         The results depend on simplifying assumptions about strikes and margin limits. The bond component targets principal at maturity, and the payoff of the full structure also depends on obligations from the short options.
 
+        ## What triggers a payout?
+
+        We modelled a three-year structure with the index initially at 5,600. We searched for a common strike K between 97% and 101.5% of spot and a downside barrier B between 88% and 94%. Above K at maturity, the short digital call owes a fixed payment Q. If the index touches B during the term and finishes below K, the short put owes the difference between K and the final index. Two paths ending at the same level can therefore have different payoffs.
+
+        We priced the digital call from its exercise probability and tracked barrier hits along simulated paths for the put. With the volatility curve fitted across strikes, we searched for K and B allowing a 5% tolerance on the delta constraint, then solved for the Q required by each target coupon.
+
+        | Target return | K | B / initial spot | Q | Expected net payoff / principal |
+        | --- | ---: | ---: | ---: | ---: |
+        | 3% | 5,412 | 91.93% | 1,012.62 | 2.17% |
+        | 5% | 5,452 | 92.64% | 1,128.67 | 5.02% |
+        | 7% | 5,432 | 88.71% | 1,773.63 | −1.00% |
+
+        Moving from the 5% target to 7% increased the required digital payment by about 645. The higher payout obligation reduced the expected net payoff in the simulation.
+
+        *Source: fourth Y-FoRM presentation, pp. 7–19.*
+
     - type: id_yform
       project_name: "IPO Pricing with Market Sentiment and Retail Subscription Demand"
       project_excerpt: "In my second Y-FoRM project, we classified market sentiment and tested how retail demand could inform IPO pricing."
@@ -78,6 +104,18 @@ page_data:
         We used KoBERT to score posts and comments from a stock forum, aggregated the scores by month, and split the sample into positive- and negative-sentiment regimes. We compared regressions by regime and used logistic regression to estimate the relationship between subscription ratios and the probability of a first-day price increase. We then fed the estimated retail subscription ratio into an offer-price adjustment function.
 
         For M&C Solution, the actual offer price was KRW 65,000. The model estimated roughly KRW 70,000 without the sentiment split, KRW 61,000 in the positive regime, and KRW 56,000 in the negative regime. The case illustrates how the method incorporates retail demand. The sentiment measure was based on a single forum.
+
+        ## Building the sentiment measure
+
+        We collected recommended posts and comments from the KOSPI forum on DC Inside, removed duplicates and assigned each text to its posting month. Sentence-level positive and negative scores were aggregated into 36 monthly observations. The median across all three years, 0.148386, separated positive and negative regimes. For each IPO we matched the financial information available before listing.
+
+        ## Translating first-day performance into an offer price
+
+        We examined operating margin, the quick ratio, return on equity, interest rates and retail subscription demand, among other variables. Regressions of first-day price changes yielded an R² of 0.182 for the pooled sample, 0.284 for the positive regime and 0.227 for the negative regime. Given the unexplained variation in the size of first-day moves, we also modelled the probability of a gain using logistic regression.
+
+        For M&C Solution we assumed a roughly 70% probability of a gain and worked backwards from the coefficients and other inputs to the implied subscription ratio. The pooled model gave about 1,049 to one, compared with 781 to one in the positive regime and 547 to one in the negative regime. Feeding those ratios into the discount function changed the price estimate for the same issuer. These are conditional scenarios. Testing forecast errors would require comparison with subsequent subscriptions.
+
+        *Source: second Y-FoRM presentation, pp. 10–21 and 27–44.*
 
     - type: id_yform
       project_name: "Macroeconomic Drivers of Public Credit Guarantee Default Rates"
@@ -97,6 +135,16 @@ page_data:
 
         The results depend on data frequency, the one-lag specification, and the scenarios chosen for stress testing.
 
+        ## Which indicators matter at which horizon?
+
+        We tested for unit roots and compared candidate predictors using correlation, stepwise selection, LASSO and general-to-specific selection. After Johansen cointegration tests we estimated the long-run relationships and short-run adjustment equations. For the Korea Credit Guarantee Fund, the KOSPI share of forecast-error variance rose from 1.10% at horizon one to 19.91% at horizon ten. The won–dollar exchange rate’s share fell from 39.74% to 11.84%. For the trade insurer at horizon ten, the goods balance accounted for 12.08% and the five-year Treasury yield for 6.84%. The relevant indicators varied with both the institution and the forecast horizon.
+
+        ## Designing the stress tests
+
+        The first credit guarantee fund scenario started from the Legoland project-finance episode and imposed a further 15% quarter-on-quarter KOSPI decline and a 15% rise in won per dollar. A second set of scenarios applied one- and two-standard-deviation shocks based on changes in macro indicators from Q3 2022 to Q2 2024. The third translated a 50-basis-point policy rate increase into about 53.5 basis points on the CD rate before feeding it into the model. The fund’s 2007–2023 average default rate of 3.922% provided a reference for interpreting the conditional loss estimates.
+
+        *Source: first Y-FoRM presentation, pp. 8–24, 31 and 48–60.*
+
     - type: id_contest
       project_name: "2025 Bank of Korea Monetary Policy Competition"
       project_excerpt: "I took part with Team BTS (부채소년단), which won bronze in the regional preliminary round. We assessed domestic and global conditions for a simulated July policy decision."
@@ -111,10 +159,24 @@ page_data:
 
         We recommended **holding the July policy rate at 2.50%**. Growth was slowing, but we wanted to see how earlier rate cuts and fiscal support would feed through to domestic demand. Before cutting further, we put weight on monitoring metropolitan housing prices, household borrowing, and the effects of macroprudential measures such as the stressed debt service ratio.
 
+        ## Evidence behind the hold
+
+        | Consideration | Evidence our team used in July 2025 | Implication for the decision |
+        | --- | --- | --- |
+        | Inflation | CPI growth and expected inflation were moving toward 2% as oil prices fell | Weigh the effects of a rate change on growth and financial stability together |
+        | Growth | A first-quarter contraction, weak construction investment and exposure to U.S. tariffs | Monitor consumption and allow time for past cuts and the second supplementary budget to feed through |
+        | Financial stability | Metropolitan housing prices, household borrowing, nonbank delinquencies and regional property-finance exposures | Additional easing could increase risks in vulnerable segments |
+
+        We examined policy-loan borrowers with debt service ratios of at least 70%. Since policy loans were exempt from the DSR rule discussed in the presentation, aggregate lending figures could obscure repayment pressure. We also broke out manufacturing and construction employment from the headline jobs figure. After a hold, the team proposed tracking the effect of the stressed DSR, divergence between metropolitan and regional housing markets, and the pace of recovery in exports and domestic demand.
+
+        *Source: Team BTS regional preliminary presentation, pp. 8–18 and 24–41.*
+
     - type: id_contest
       project_name: "Regulating Stablecoins under Korea’s Electronic Financial Transactions Act"
       project_excerpt: "A co-authored paper examining how fiat-pegged stablecoins could fit into Korea’s framework for electronic payment instruments."
       date: "2025-07-25"
+      img: ":stablecoins.png"
+      img_title: "Cover of the stablecoin legislation paper"
       post: |
         ## Scope
 
@@ -123,6 +185,18 @@ page_data:
         ## Legislative proposals
 
         We identified similarities with existing electronic money and considered where distributed-ledger transactions and peer-to-peer circulation called for tailored rules. We proposed clearer issuer licensing, reserve management, and redemption rights, along with rules for registering intermediaries and handling cross-border transactions. We also discussed a supervisory role for the Bank of Korea given the implications for financial stability and monetary policy.
+
+        ## Responsibility across the payment chain
+
+        Our July 2025 comparison asked who issues the instrument, against whom holders can redeem, and who authorizes a wallet-to-wallet transfer. We reviewed EU MiCA, U.S. legislative developments and Japan’s issuer-based approach alongside Korea’s electronic funds transfers, debit and prepaid payment instruments, and electronic money. Redemption at face value resembles electronic money. Transfers between wallets can take place outside the issuer’s central system, raising a separate question about who is accountable during circulation.
+
+        ## Proposed operating rules
+
+        1. **Issuer licensing.** A limited first stage would cover low-value payments or a single platform. Applicants would submit a business plan, white paper, technical audit history and financial information. After six to twelve months of pilot operations, the full-license review would examine system stability, backup arrangements, customer support and internal controls.
+        2. **Redemption and transfers.** Enforceable redemption into fiat requires verifiable reserves with sufficient liquidity. For transfers, we examined an arrangement in which issuers verify the link between a user and a wallet address and permit transfers among verified wallets.
+        3. **Foreign exchange and oversight.** We proposed different treatment for cross-border flows in foreign-currency tokens and domestic payments in won-pegged tokens. We also considered how interest payments might affect deposit demand and monetary policy, motivating a supervisory role for the central bank.
+
+        *Source: July 2025 paper on stablecoin legislation, pp. 6–8 and 37–55. These are the paper’s legislative proposals.*
 
     - type: id_ucb
       project_name: "How Korea Discount Factors Affect Korean Stock Valuations"
@@ -142,9 +216,26 @@ page_data:
 
         Kim Hyunmin at Seoul National University helped me a lot with this project. Thx Min~
 
+        ## Sample construction and event windows
+
+        I used daily P/E based on diluted earnings from S&P Capital IQ. The geopolitical event took place on June 16, 2020, and the observation window ran from April 21 to August 11. I dropped dates with a missing P/E for any company in the comparison. In the first specification, Samsung Electronics had an event coefficient of −0.89 (p = 0.003). Apple, Sony, Xiaomi and TCL had no significant coefficient at the 5% level.
+
+        The second comparison included three Korean and six U.S. semiconductor firms. Historical ETF weights at the event date were unavailable, so I accounted for differences in firms’ P/E levels with company fixed effects. Estimates below are in P/E multiple points.
+
+        | June 2020 event coefficient | Estimate | 95% confidence interval |
+        | --- | ---: | --- |
+        | Korean group | −2.18 | −3.514 to −0.851 |
+        | U.S. group | −0.62 | −3.058 to 1.817 |
+
+        Samsung Electronics, SK Hynix and Hanmi Semiconductor all had significant negative coefficients in the individual regressions. Qualcomm was a significant U.S. exception. In the January 2021 governance case, Samsung and AMD showed significant responses, while the other two Korean companies did not. Earnings releases and sample selection complicate attribution. Public discussion of closing the liaison office had already begun in early June, making the information arrival date uncertain.
+
+        *Source: ECON 191 paper, pp. 8–10, Tables 1, 2.1 and 2.2, and pp. 23–25.*
+
     - type: id_internship
       project_name: "Seobuk Internship — Photo Booth Sales Across Four Markets"
       project_excerpt: "An internship project comparing photo booth sales in China, Taiwan, the Philippines, and the United States."
+      img: ":seobuk.png"
+      img_title: "Cover of the Seobuk internship report"
       post: |
         ## What I analyzed
 
@@ -153,3 +244,22 @@ page_data:
         ## Findings and limitations
 
         During the period studied, licensed frames accounted for a relatively high share of sales in China and Taiwan, while standard frames dominated in the Philippines. The two categories contributed roughly equally in the United States. Differences in when stores started reporting and the short observation window limited what I could infer about longer-term trends. As a follow-up, I explored whether search interest at different lags could help forecast demand for individual IPs.
+
+        ## Units and data preparation
+
+        I compared each store’s opening date with the first CMS records to remove pre-opening test transactions. The data cut was February 19, 2025, so I excluded the incomplete final month from monthly comparisons. Most series covered about a year. For each store I divided licensed-frame revenue by total frame revenue, then compared the mean and median of those store-level shares across markets. This gives every store equal weight.
+
+        | Market | Mean store-level licensed share | Median |
+        | --- | ---: | ---: |
+        | China | 55.0% | 63.0% |
+        | Taiwan | 55.8% | 84.5% |
+        | Philippines | 12.0% | 8.0% |
+        | United States | 50.0% | 49.0% |
+
+        Taiwan had a particularly large gap between the mean and median. In the U.S. the two measures were close, but licensed frames generated more revenue with lower variability than standard frames on weekends. Breaking down monthly totals by store and day of week revealed these differences.
+
+        ## Frame lifecycles and licensing decisions
+
+        In Taiwan I compared sales slopes for frames that sold for at least the mean observed selling life of 59.45 days. For each celebrity IP, I plotted revenue against the standard deviation of daily transaction counts. This distinguished high-revenue licenses with steady sales from equally valuable licenses concentrated around peaks, a distinction relevant to contract selection and launch timing. I also explored the lag at which search interest correlated most strongly with sales for each IP. Testing whether those fitted lags forecast demand for later releases would require new observations.
+
+        *Source: Seobuk internship report, pp. 11–13, 24–44 and 57–63.*

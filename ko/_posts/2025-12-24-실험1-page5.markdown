@@ -9,7 +9,7 @@ author: "이승훈"
 # multiple category is not supported
 category: 테스트
 # multiple tag entries are possible
-tags: [Jekyll]
+tags: [Jekyll, 마크다운, 블로그]
 # thumbnail image for post
 img: ":하와이안피자_노모어.png"
 # disable comments on this page
@@ -35,8 +35,8 @@ date: 2025-12-24 20:16:53 +0900
 on_site_search_exclude: true
 # exclude from search engines
 search_engine_exclude: true
-# to disable this page, simply set published: false or delete this file
-published: false
+# to disable this page, simply set published: true or delete this file
+published: true
 ---
 
 {%- comment -%} Please delete below and place your page content here {%- endcomment -%}
