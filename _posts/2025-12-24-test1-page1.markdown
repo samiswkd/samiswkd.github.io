@@ -1,15 +1,15 @@
 ---
 # multilingual page pair id, this must pair with translations of this page. (This name must be unique)
 lng_pair: id_en_test_1
-title: "My first writing: I love daepa !"
+title: "My First Post: I Love Daepa!"
 
 # post specific
 # if not specified, .name will be used from _data/owner/[language].yml
 author: "Sam Lee"
 # multiple category is not supported
-category: auto generated
+category: Personal
 # multiple tag entries are possible
-tags: [jekyll, sample]
+tags: [YouTube, math, iPhone]
 # thumbnail image for post
 img: "/assets/img/posts/daepa.jpg"
 # disable comments on this page
@@ -43,7 +43,7 @@ date: 2025-12-26 17:58:03 +0900
 
 <!-- outline-start -->
 
-## Some youtubes i should see
+## YouTube Videos I Want to Watch
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/zeJD6dqJ5lo?si=w0DVmWcMTCNG_dul&amp;start=1189" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 CLT by 3b1b
@@ -55,10 +55,10 @@ e-d by 3b1b
 <iframe width="560" height="315" src="https://www.youtube.com/embed/k7RM-ot2NWY?si=BzDP_ghpjZcu0gWF&amp;start=1189" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 LA by 3b1b 
 
-## Fun story about one photo
+## The Story Behind This Photo
 
 [![Looks like a photo of dead ppl](https://i.postimg.cc/T3bP2bGQ/imsi.jpg)](https://postimg.cc/RWMmXNWn)<br>
-<br>i took this photo by a random guy in front of washington monument, but the guy used iPhone and everyone in my group used Samsung so he sent me by Message. That's why the photo quality was so much poor. At that point i decided to change to iPhone. <br>
+<br>A guy took this photo of us in front of the Washington Monument. He had an iPhone, and everyone in our group had a Samsung, so he sent it to me by text. The photo quality was so bad that I decided right then and there to switch to an iPhone. <br>
 
 **And finally, I got a new iPhone haha :-)**
 

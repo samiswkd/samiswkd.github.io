@@ -5,228 +5,151 @@
 page_data:
   main:
     header: "Projects"
-    info: "Your Project page description."
+    info: "Finance research, competitions, and internship projects."
     text_color: "white"
     # if you don't want to use background image, comment it. back_color will be activated.
     img: ":projects-heading.jpg"
     back_color: "lightblue"
 
   category:
-    - title: "Example"
-      type: id_example
-      color: "gray"
-    - title: "Picture"
-      type: id_picture
+    - title: "Y-FoRM"
+      type: id_yform
+      color: "#d12e2e"
+    - title: "Competitions and Research"
+      type: id_contest
       color: "#62b462"
-    - title: "Quote"
-      type: id_quote
+    - title: "Exchange Program"
+      type: id_ucb
       color: "#2FD0ED"
+    - title: "Internship"
+      type: id_internship
+      color: "#9c6ade"
 
   list:
-    # example
-    - type: id_example
-      project_name: "Example Project"
-      project_excerpt: "Examples"
-      img: ":project1_thumb.jpg"
-      img_title: "img title1"
-      date: "2021-03-13"
+
+    - type: id_yform
+      project_name: "Korea Discount Events Using Synthetic Control and CVaR Rebalancing"
+      project_excerpt: "My third Y-FoRM project builds on the paper I wrote as an exchange student at UC Berkeley, using a new dataset and a different method."
+      img: ":projectKDSCM_thumb.jpg"
+      date: "2025-04-11"
       post: |
-        # Examples
+        ## Data and event selection
 
-        This is an example page to display markdown related styles for Mr. Green Jekyll Theme.
+        We examined about 50 companies across Korea and other equity markets from January 2015 through March 2025. The seven sectors were semiconductors, automobiles, IT, aviation, financials, healthcare, and telecommunications. We used price movements, Google Trends, and qualitative research to select 23 events spanning politics, geopolitics, regulatory change, and corporate governance. Differences in trading calendars and listing dates reduced the usable sample.
 
-        ### Headings (centered)
-        {:data-align="center"}
+        ## Synthetic control and rebalancing
 
-        # Heading 1
+        We weighted comparison securities to reproduce each Korean sector’s pre-event trajectory. We then used the synthetic control method (SCM) to estimate how the sector would have performed without the event. The difference between observed and synthetic prices, or GAP, let us compare how sectors responded after an event.
 
-        ## Heading 2
+        We started with sector weights based on market capitalization on the Korea Exchange and adjusted them using GAP. Within the three sectors with the highest conditional value at risk (CVaR), we optimized individual holdings to reduce tail risk.
 
-        ### Heading 3
+        ## Results and limitations
 
-        #### Heading 4
+        In the backtests, CVaR tended to fall relative to an equal-weighted portfolio. Risk reductions were most pronounced in financials and IT for regulatory events, and in semiconductors and financials for geopolitical events. The CVaR estimates relied on a normality assumption and limited data early in the sample. Applying transaction fees to portfolio value may also have overstated trading costs.
 
-        ##### Heading 5
-
-        ###### Heading 6
-
-        ***
-
-        ### Paragraphs
-
-        #### Paragraph
-
-        **William Shakespeare**, Let me not to the marriage of true minds
-        Admit impediments. Love is not love
-        Which alters when it alteration finds,
-        Or bends with the remover to remove.
-        O no, it is an ever-fixed mark
-        That looks on tempests and is never shaken;
-        It is the star to every wand'ring barque,
-        Whose worth's unknown, although his height be taken.
-        Love's not Time's fool, though rosy lips and cheeks
-        Within his bending sickle's compass come;
-        Love alters not with his brief hours and weeks,
-        But bears it out even to the edge of doom.
-        If this be error and upon me proved,
-        I never writ, nor no man ever loved.
-
-        #### Texts
-
-        Quoted text `Hello world`
-
-        Bold text **Hello world**
-
-        Italic text _Hello world_
-
-        kbd text <kbd>Hello world</kbd>
-
-        #### Blockquote
-
-        > **William Shakespeare**, Let me not to the marriage of true minds
-        Admit impediments. Love is not love
-        Which alters when it alteration finds,
-        Or bends with the remover to remove.
-        O no, it is an ever-fixed mark
-        That looks on tempests and is never shaken;
-        It is the star to every wand'ring barque,
-        Whose worth's unknown, although his height be taken.
-        Love's not Time's fool, though rosy lips and cheeks
-        Within his bending sickle's compass come;
-        Love alters not with his brief hours and weeks,
-        But bears it out even to the edge of doom.
-        If this be error and upon me proved,
-        I never writ, nor no man ever loved.
-
-        ### Link
-
-        This is [Mr. Green Jekyll Theme](https://github.com/MrGreensWorkshop/MrGreen-JekyllTheme), a simple theme built for [Jekyll](https://jekyllrb.com/).
-
-        ### Picture
-
-        ![such a lovely place](:projects-heading.jpg)
-
-        ### Picture (centered)
-
-        ![such a lovely place](:project1_thumb.jpg){:data-align="center"}
-
-        ### Lists
-
-        - Apple
-        - Banana
-        - Orange
-
-        1. Fruits
-            1. Apples
-                - Granny Smith
-                - Mutsu
-            1. Bananas
-                - Cavendish
-                - Red
-        1. Vegetables
-
-        ***
-
-        ### Tables
-
-        #### Small Table (centered)
-
-        | Fruits(not aligned) | Alignment (centered) | num (right align) |
-        | ------------------- | :------------------: | ----------------: |
-        | Apple               |       centered       |              9999 |
-        | Banana              |  centered long text  |               999 |
-        | Orange              |       centered       |                99 |
-        | Lemon               |       centered       |                 9 |
-        {:data-align="center"}
-
-        #### Wide Table (centered)
-
-        scroll enabled when page is narrow
-
-        | Fruits | num (left align) | num (right align) | num  | num  | num  |
-        | ------ | :--------------- | ----------------: | ---- | ---- | ---- |
-        | Apple  | 1111             |              1111 | 2222 | 3333 | 4444 |
-        | Banana | 111              |               111 | 222  | 333  | 444  |
-        | Orange | 11               |                11 | 22   | 33   | 44   |
-        | Lemon  | 1                |                 1 | 2    | 3    | 4    |
-        {:data-align="center"}
-
-        #### Wider Table
-
-        scroll enabled when page is narrow
-
-        | Fruits | num (left align) | num (right align) | num  | num  | num  | num  | num  | num  |
-        | ------ | :--------------- | ----------------: | ---- | ---- | ---- | ---- | ---- | ---- |
-        | Apple  | 1111             |              1111 | 2222 | 3333 | 4444 | 5555 | 6666 | 7777 |
-        | Banana | 111              |               111 | 222  | 333  | 444  | 555  | 666  | 777  |
-        | Orange | 11               |                11 | 22   | 33   | 44   | 55   | 66   | 77   |
-        | Lemon  | 1                |                 1 | 2    | 3    | 4    | 5    | 6    | 7    |
-
-        ### Code
-
-        #### Quote
-
-        ```python
-        for i in range(5, 10):
-          print(i)
-        ```
-
-    # picture
-    - type: id_picture
-      project_name: "Example Project"
-      project_excerpt: "Picture"
-      img: ":project2_thumb.jpg"
-      img_title: "img title2"
-      date: "2021-04-23"
+    - type: id_yform
+      project_name: "Structuring Equity-Linked Securities with Exotic Options"
+      project_excerpt: "In my final Y-FoRM project, we used digital and barrier options to design equity-linked securities (ELS) for different risk profiles."
+      img: ":project_ELSoptimization.jpg"
+      date: "2025-06-03"
       post: |
-        # Title
-        This is project content.
+        ## Motivation and structure
 
-        ![Image](:project2_thumb.jpg)
+        Following losses on ELS tied to the Hang Seng China Enterprises Index, we explored a structure that used bonds to target a maturity cash flow equal to principal and option premiums to fund coupons. The option positions were a short digital call and a short down-and-in barrier put. We used a common strike and omitted early redemption.
 
-    # quote
-    - type: id_quote
-      project_name: "Example Project"
-      project_excerpt: "William Shakespeare"
-      #img: ":project1_thumb.jpg"
-      #img_title: "img title3"
-      date: "2021-05-27"
+        ## Optimization and results
+
+        We fitted an SVI implied-volatility curve to S&P 500 options and used Monte Carlo simulation to value the barrier put. We searched for near-delta-neutral combinations and solved for the digital payout needed to fund a target coupon. In the report’s model, the 5% target-return scenario had an expected payoff of 5.02% of principal. For the 7% target, it fell to −1.00%.
+
+        The results depend on simplifying assumptions about strikes and margin limits. The bond component targets principal at maturity, and the payoff of the full structure also depends on obligations from the short options.
+
+    - type: id_yform
+      project_name: "IPO Pricing with Market Sentiment and Retail Subscription Demand"
+      project_excerpt: "In my second Y-FoRM project, we classified market sentiment and tested how retail demand could inform IPO pricing."
+      img: ":project_SAIPO.jpg"
+      date: "2024-12-06"
       post: |
-        Let me not to the marriage of true minds
-        Admit impediments. Love is not love
-        Which alters when it alteration finds,
-        Or bends with the remover to remove.
-        O no, it is an ever-fixed mark
-        That looks on tempests and is never shaken;
-        It is the star to every wand'ring barque,
-        Whose worth's unknown, although his height be taken.
-        Love's not Time's fool, though rosy lips and cheeks
-        Within his bending sickle's compass come;
-        Love alters not with his brief hours and weeks,
-        But bears it out even to the edge of doom.
-        If this be error and upon me proved,
-        I never writ, nor no man ever loved.
-    - type: id_quote
-      project_name: "Example Project"
-      project_excerpt: "Albert Einstein"
-      img: ":project2_thumb.jpg"
-      img_title: "img title4"
-      date: "2021-06-08"
+        ## Research question and data
+
+        We asked how retail investors’ demand could be incorporated into offer prices set following institutional book-building. We collected pre-listing financials and subscription ratios for Korean companies that went public from 2022 to 2024. We excluded SPACs, delisted companies, and observations with missing data.
+
+        ## Analysis and case study
+
+        We used KoBERT to score posts and comments from a stock forum, aggregated the scores by month, and split the sample into positive- and negative-sentiment regimes. We compared regressions by regime and used logistic regression to estimate the relationship between subscription ratios and the probability of a first-day price increase. We then fed the estimated retail subscription ratio into an offer-price adjustment function.
+
+        For M&C Solution, the actual offer price was KRW 65,000. The model estimated roughly KRW 70,000 without the sentiment split, KRW 61,000 in the positive regime, and KRW 56,000 in the negative regime. The case illustrates how the method incorporates retail demand. The sentiment measure was based on a single forum.
+
+    - type: id_yform
+      project_name: "Macroeconomic Drivers of Public Credit Guarantee Default Rates"
+      project_excerpt: "In my first Y-FoRM project, we used a vector error correction model (VECM) to study how macroeconomic conditions relate to default rates across public guarantee institutions."
+      img: ":project_VECMPublic.jpg"
+      date: "2024-10-08"
       post: |
-        Two things are infinite: the universe and human stupidity; and I'm not sure about the universe.
-    - type: id_quote
-      project_name: "Example Project"
-      project_excerpt: "Mae West"
-      img: ":project1_thumb.jpg"
-      img_title: "img title5"
-      date: "2021-08-20"
+        ## Institutions and methods
+
+        We compared the Korea Credit Guarantee Fund, Korea Trade Insurance Corporation, Korea Technology Finance Corporation, and the regional credit guarantee foundations in Busan and Incheon. We used data from ECOS, KOSIS, and institutional disclosures. The quarterly sample ran from Q1 2007 through Q4 2023. The technology guarantee institution’s analysis relied on annual data because of limited availability.
+
+        After unit-root and cointegration tests, we estimated long-run relationships and short-run adjustments using a VECM. We used impulse responses and forecast-error variance decompositions to study how the influence of each variable changed over time. Stress scenarios, including shocks based on the Legoland project-finance episode and a 50-basis-point policy rate increase, were used to estimate guarantee defaults and losses.
+
+        ## Findings and limitations
+
+        Inflation and domestic equity indicators mattered for the Korea Credit Guarantee Fund, while Treasury yields and the goods balance were relatively important for the trade insurer. Inflation and production indicators stood out in Busan, while inflation and market rates stood out in Incheon. We also examined interest-rate exposure in the technology guarantee institution’s portfolio, which was concentrated in medium- and long-term assets.
+
+        The results depend on data frequency, the one-lag specification, and the scenarios chosen for stress testing.
+
+    - type: id_contest
+      project_name: "2025 Bank of Korea Monetary Policy Competition"
+      project_excerpt: "I took part with Team BTS (부채소년단), which won bronze in the regional preliminary round. We assessed domestic and global conditions for a simulated July policy decision."
+      img: ":project_BOK.JPG"
+      date: "2025-07-15"
       post: |
-        You only live once, but if you do it right, once is enough.
-    - type: id_quote
-      project_name: "Example Project"
-      project_excerpt: "Mahatma Gandhi "
-      img: ":project2_thumb.jpg"
-      img_title: "img title6"
-      date: "2021-12-20"
+        ## Regional-round presentation
+
+        We prepared a simulated monetary policy decision using inflation, growth, and financial stability indicators. Our external assessment covered oil prices, inflation abroad, Federal Reserve policy, and U.S. tariffs. In Korea, we looked at weak consumption, construction investment and exports, alongside household lending, housing in the Seoul metropolitan area, and real estate project finance.
+
+        ## Team recommendation
+
+        We recommended **holding the July policy rate at 2.50%**. Growth was slowing, but we wanted to see how earlier rate cuts and fiscal support would feed through to domestic demand. Before cutting further, we put weight on monitoring metropolitan housing prices, household borrowing, and the effects of macroprudential measures such as the stressed debt service ratio.
+
+    - type: id_contest
+      project_name: "Regulating Stablecoins under Korea’s Electronic Financial Transactions Act"
+      project_excerpt: "A co-authored paper examining how fiat-pegged stablecoins could fit into Korea’s framework for electronic payment instruments."
+      date: "2025-07-25"
       post: |
-        Be the change that you wish to see in the world.
+        ## Scope
+
+        The paper, submitted in July 2025, focused on e-money-type stablecoins pegged one-to-one to fiat currency. We compared regulatory approaches in the European Union, the United States, and Japan with Korea’s rules for electronic money and prepaid electronic payment instruments, focusing on issuance, redemption, and how transactions take place.
+
+        ## Legislative proposals
+
+        We identified similarities with existing electronic money and considered where distributed-ledger transactions and peer-to-peer circulation called for tailored rules. We proposed clearer issuer licensing, reserve management, and redemption rights, along with rules for registering intermediaries and handling cross-border transactions. We also discussed a supervisory role for the Bank of Korea given the implications for financial stability and monetary policy.
+
+    - type: id_ucb
+      project_name: "How Korea Discount Factors Affect Korean Stock Valuations"
+      project_excerpt: "A short research paper I wrote for ECON 191 (Topics in Economic Research) at UC Berkeley."
+      img: ":project_ucbKD_thumb.jpg"
+      date: "2024-05-04"
+      post: |
+        ## Research question and methods
+
+        I asked how geopolitical risk from North Korea and corporate governance events relate to the price-to-earnings (P/E) ratios of Korean stocks. Using daily P/E data from S&P Capital IQ, I studied the June 2020 demolition of the inter-Korean liaison office in Kaesong. One comparison paired Samsung Electronics with international competitors. The other compared groups of companies drawn from Korean and U.S. semiconductor ETFs.
+
+        ## Results and limitations
+
+        In the event-window regression, the Korean semiconductor group’s P/E was 2.18 multiple points lower after the event (p = 0.001). The change for the U.S. group was statistically insignificant (p = 0.618). A separate 2021 governance event involving Samsung did not produce a consistent response across Korean semiconductor stocks.
+
+        Earnings announcements and the possibility that news was already priced in limit what these estimates can tell us about causation. In a later Y-FoRM project, I used synthetic control to compare sector responses across a wider set of events.
+
+        Kim Hyunmin at Seoul National University helped me a lot with this project. Thx Min~
+
+    - type: id_internship
+      project_name: "Seobuk Internship — Photo Booth Sales Across Four Markets"
+      project_excerpt: "An internship project comparing photo booth sales in China, Taiwan, the Philippines, and the United States."
+      post: |
+        ## What I analyzed
+
+        I separated revenue from licensed photo frames featuring characters or celebrities from revenue from standard frames. I compared monthly trends, hourly patterns on weekdays and weekends, frame lifecycles, and revenue and volatility by IP across markets. Because launch dates were incomplete, I used the time between the first and last recorded transactions as a proxy for selling life.
+
+        ## Findings and limitations
+
+        During the period studied, licensed frames accounted for a relatively high share of sales in China and Taiwan, while standard frames dominated in the Philippines. The two categories contributed roughly equally in the United States. Differences in when stores started reporting and the short observation window limited what I could infer about longer-term trends. As a follow-up, I explored whether search interest at different lags could help forecast demand for individual IPs.

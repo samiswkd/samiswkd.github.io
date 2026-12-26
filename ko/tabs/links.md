@@ -42,7 +42,7 @@ lng_pair: id_links
 page_data:
   main:
     header: "링크"
-    info: "각종 링크들을 정리해뒀습니다."
+    info: "경제학 자료부터 시계와 피아노까지, 관심사별로 링크를 모았습니다."
 
   # To change order of the Categories, simply change order. (you don't need to change list order.)
   category:
@@ -87,7 +87,7 @@ page_data:
     - type: id_econ
       title: "John Bates Clark Medal"
       url: "https://www.aeaweb.org/about-aea/honors-awards/bates-clark"
-      info: "AEA에서 수상하는 John Bates Clark Medal 수상자 및 업적을 소개하는 페이지로, 경제학계 트렌드 파악에 도움이 됩니다."
+      info: "미국경제학회(AEA)가 수여하는 John Bates Clark Medal의 수상자와 연구 업적을 소개합니다. 경제학계의 연구 동향을 살펴보기 좋습니다."
     - type: id_econ
       title: "Fed"
       url: "https://www.federalreserve.gov/"
@@ -103,31 +103,31 @@ page_data:
     - type: id_piano
       title: "Reminiscence"
       url: "https://www.youtube.com/watch?v=QdfcrCxQFfU&list=RDQdfcrCxQFfU&start_radio=1"
-      info: "게임 테일즈위버 OST인 Reminiscence(회상)이란 곡입니다. 슬프면서도 기승전결이 확실한게 아주 취향저격입니다."
+      info: "게임 테일즈위버 OST인 Reminiscence(회상)이란 곡입니다. 슬프면서도 기승전결이 확실한 게 딱 제 취향입니다."
     - type: id_piano
       title: "Last Carnival"
       url: "https://www.youtube.com/watch?v=0c4-bXDBIss&list=RD0c4-bXDBIss&start_radio=1"
-      info: "일본 뉴에이지 그룹 Acoustic Cafe의 Last Carnival이란 곡입니다. 피아노 인생 2번째로 연습한 곡입니다."
+      info: "일본 뉴에이지 그룹 Acoustic Cafe의 Last Carnival이란 곡입니다. 피아노로 두 번째로 연습한 곡입니다."
     - type: id_piano
       title: "Merry Christmas Mr. Lawrence"
       url: "https://www.youtube.com/watch?v=1OZDaRhHHyM&list=RD1OZDaRhHHyM&start_radio=1"
-      info: "일본 유명 작곡가 류이치 사카모토가 작곡한, 영화 '전장의 크리스마스'의 제목이자 OST입니다. 류이치 사카모토는 좋은 노래가 많아 뭐라도 한 번 연습해보고 싶은데, 언제 할 지 모르겠네요."
+      info: "일본 유명 작곡가 류이치 사카모토가 작곡한, 영화 '전장의 크리스마스'의 제목이자 OST입니다. 류이치 사카모토는 좋은 노래가 많아 뭐라도 한 번 연습해보고 싶은데, 언제 할지 모르겠네요."
     - type: id_piano
       title: "Romance"
       url: "https://www.youtube.com/watch?v=oYfM77jcUt8&list=RDoYfM77jcUt8&start_radio=1"
-      info: "2005년작 한국 느와르 영화'달콤한 인생'의 OST입니다. 멜로디 이전의 독백이 인상적입니다."
+      info: "2005년작 한국 느와르 영화 '달콤한 인생'의 OST입니다. 멜로디 이전의 독백이 인상적입니다."
     - type: id_piano
       title: "Epilogue"
       url: "https://www.youtube.com/watch?v=BvQxBq9Yfh8&list=RDBvQxBq9Yfh8&start_radio=1"
-      info: "2003년작 한국 공포영화 '장화, 홍련'의 OST입니다. 음들의 시간을 미세하게 조절하는 표현적 타이밍과 리듬적 변이가 인상깊습니다."
+      info: "2003년작 한국 공포영화 '장화, 홍련'의 OST입니다. 음들의 시간을 미세하게 조절하는 표현적 타이밍과 리듬적 변이가 인상 깊습니다."
     - type: id_piano
       title: "Graceful Ghost"
       url: "https://www.youtube.com/watch?v=k_kQAR0RLDQ&list=RDk_kQAR0RLDQ&start_radio=1"
-      info: "미국의 작곡가 William Bolcom이 작곡한 유명한 피아노 곡입니다. 돌아가신 아버지를 추모하기 위한 곡이라는 점을 알고나면 왠지 모르게 슬프게 느껴지는 곡입니다."
+      info: "미국의 작곡가 William Bolcom이 작곡한 유명한 피아노 곡입니다. 돌아가신 아버지를 추모하기 위한 곡이라는 점을 알고 나면 왠지 모르게 슬프게 느껴지는 곡입니다."
     - type: id_piano
       title: "Sentimental"
       url: "https://www.youtube.com/watch?v=MJw4xjB73PE&list=RDMJw4xjB73PE&start_radio=1"
-      info: "한국의 작곡가 겸 피아니스트 이진욱의 Sentimental이란 곡입니다. 공부할 때 정신차리기 좋은 곡입니다."
+      info: "한국의 작곡가 겸 피아니스트 이진욱의 Sentimental이란 곡입니다. 공부할 때 정신 차리기 좋은 곡입니다."
 
 
 ---

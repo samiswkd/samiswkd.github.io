@@ -1,15 +1,15 @@
 ---
 # multilingual page pair id, this must pair with translations of this page. (This name must be unique)
 lng_pair: id_en_test_1
-title: "Analysis Note"
+title: "Analysis Notes"
 
 # post specific
 # if not specified, .name will be used from _data/owner/[language].yml
 author: "Sam Lee"
 # multiple category is not supported
-category: auto generated
+category: Course Notes
 # multiple tag entries are possible
-tags: [jekyll, sample]
+tags: [analysis, mathematics]
 # thumbnail image for post
 img: "/assets/img/posts/ECA.jpg"
 # disable comments on this page
@@ -43,11 +43,11 @@ date: 2026-09-30 15:20:03 +0900
 
 <!-- outline-start -->
 
-I've started making some summary notes about Analysis course(by Professor 최영필). 
+I’ve started putting together notes for Professor 최영필’s analysis course.
 <br>
-Feel free to come and look at my materials!
+Feel free to take a look!
 <br>
-[This is the overleaf link I'm working on](https://www.overleaf.com/read/rycrmkqtsjmj#0d22f2)
+[Read my notes on Overleaf](https://www.overleaf.com/read/rycrmkqtsjmj#0d22f2)
 <br>
 
 

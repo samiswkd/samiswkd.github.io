@@ -1,15 +1,15 @@
 ---
 # multilingual page pair id, this must pair with translations of this page. (This name must be unique)
 lng_pair: id_ko_10
-title: "깃허브 수정사항 반영 터미널 코드"
+title: "터미널에서 GitHub에 변경 사항 올리기"
 
 # post specific
 # if not specified, .name will be used from _data/owner/[language].yml
 author: "이승훈"
 # multiple category is not supported
-category: auto generated
+category: 개발
 # multiple tag entries are possible
-tags: [jekyll, example post]
+tags: [Git, GitHub, 터미널]
 # thumbnail image for post
 img: "choco.jpg"
 # disable comments on this page
@@ -53,12 +53,12 @@ git status
 git add .
 
 
-### Step 2.Commit the staged changes:
+### Step 2. Commit the staged changes:
 
 git commit -m "변경사항 이름"
 
 
-### Step 3.Push to the remote repository:
+### Step 3. Push to the remote repository:
 
 git push
 

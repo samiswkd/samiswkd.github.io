@@ -9,7 +9,7 @@ author: "Sam Lee"
 # multiple category is not supported
 category: Finance
 # multiple tag entries are possible
-tags: [options, Delta-hedging, Y-FoRM]
+tags: [options, delta hedging, Y-FoRM]
 # thumbnail image for post
 img: "/assets/img/posts/post_pic3.jpg"
 # disable comments on this page
@@ -43,15 +43,15 @@ date: 2026-10-13 10:20:03 +0900
 
 <!-- outline-start -->
 
-I uploaded some html files i made for my 'Option Greeks' Session in Y-FoRM. <br>
+Here are the HTML demos I made for my Y-FoRM session on option Greeks. <br>
 
-[This is the final file I used](/assets/html/DeltaHedging.html){:target="_blank"} <br>
+[Delta hedging demo used in the session](/assets/html/DeltaHedging.html){:target="_blank"} <br>
 
 [Failure 1](/assets/html/DeltaGraph_Polygon2.html){:target="_blank"} <br>
 
 [Failure 2](/assets/html/DeltaGraph.html){:target="_blank"} <br>
 
-I tried to make some HTML files that would fetch options data based on user-inputted stock tickers, but I ran into some API and data issues.
+I tried to make some HTML files that would fetch options data based on stock tickers entered by users, but I ran into some API and data issues.
 
 
 <!-- outline-end -->

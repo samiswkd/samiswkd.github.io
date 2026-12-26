@@ -41,14 +41,14 @@ img: ":about.jpg"
 ## Employment
 
 - Undergraduate Student @ Yonsei University
-- Aspiring for any jobs paying more than Minimum wage
+- Open to anything that pays more than minimum wage.
 
 ## Education
 
 - Yonsei University, Seoul, Republic of Korea (Mar 2020 - Feb 2027(Exp.))
     - Major at Business
     - Major at Economics (Double major)
-    - Minor at Applied Statistics (Double major)(Exp.)
+    - Planned major in Applied Statistics
 - University of California, Berkeley, California, United States (Jan 2024 - May 2024)
     - Exchange Abroad Program, 2024S
     - Majored for Economics

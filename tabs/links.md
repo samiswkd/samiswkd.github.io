@@ -42,11 +42,11 @@ lng_pair: id_links
 page_data:
   main:
     header: "Links"
-    info: "Your Links page description."
+    info: "Resources for Jekyll, web design, and programming."
 
   # To change order of the Categories, simply change order. (you don't need to change list order.)
   category:
-    - title: "JekyII / Liquid"
+    - title: "Jekyll / Liquid"
       type: id_jekyiiliquid
       color: "gray"
     - title: "Web Design"
@@ -60,7 +60,7 @@ page_data:
     -
     # programming
     - type: id_programming
-      title: "Stack OverFlow"
+      title: "Stack Overflow"
       url: "https://stackoverflow.com/"
       info: "Stack Overflow is a question and answer website for professional and enthusiastic programmers."
 

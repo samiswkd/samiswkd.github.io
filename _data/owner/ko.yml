@@ -5,7 +5,7 @@
 brand: "이승훈"
 
 # text below the brand name
-brand_sub_text: "경영학과, 경제학과, 응용통계학과"
+brand_sub_text: "경영학과, 경제학과, 응용통계학과(전공 예정)"
 
 # used for seo meta post author (if it's not defined in post)
 name: "이승훈"
@@ -19,7 +19,7 @@ home:
 
 # about page sub title
 about:
-  sub_title: "배운 내용을 정리하거나 남들에게 보여주기 위해 만든 자료들을 올려두고자 합니다."
+  sub_title: "공부하면서 정리한 내용과 발표를 위해 만든 자료를 공유합니다."
 
 # if you don't want to add copyright year, comment or leave it blank.
 # the year during which the claimed copyright for the work was first asserted.

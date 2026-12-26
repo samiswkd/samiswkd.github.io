@@ -9,7 +9,7 @@ author: "Sam Lee"
 # multiple category is not supported
 category: Yonsei
 # multiple tag entries are possible
-tags: [study abroad, PhD]
+tags: [coursework, grades, Yonsei]
 # thumbnail image for post
 img: "/assets/img/posts/post_pic2.jpg"
 # disable comments on this page
@@ -43,13 +43,12 @@ date: 2026-11-03 10:20:03 +0900
 
 <!-- outline-start -->
 
-These are some classes w/ its letter grades.
-Classifications are by majors. Some unnecessary are not written.
+Here are the grades I earned in selected courses, grouped by field.
 <br>
 Analysis(해석학) -
 
 ### Econ
-Intro to MicroEcon(미시경제원로) A0 <br>
+Intro to MicroEcon(미시경제원론) A0 <br>
 Intro to MacroEcon(거시경제원론) A+ <br>
 Math for Econ(경제수학(1)) A+ <br>
 <br>
@@ -72,18 +71,18 @@ R and Python Programming(R파프) S(B+)<br>
 MathStat1 (수리통계학(1)) A0<br>
 MathStat2 (수리통계학(2)) A+<br>
 Multivariate Stat Analysis (다변량통계분석) S(A0)<br>
-TimeSeries Analysis (시계열분석) A+<br>
+Time Series Analysis (시계열분석) A+<br>
 Intro to Optimization (데이터사이언스를위한최적화개론) S(B+)<br>
 Regression Analysis(회귀분석) -<br>
 <br>
 
 ### Biz
-Intermediate Accounting1(중급회계(1)) A+<br>
-Intermediate Accounting2(중급회계(2)) A+<br>
+Intermediate Accounting 1(중급회계(1)) A+<br>
+Intermediate Accounting 2(중급회계(2)) A+<br>
 Financial Mgmt(재무관리) A0<br>
 Investment Theory(투자론) A0<br>
 Math for Biz(경영수학(1)) A0<br>
-Intro to RealEstate S(Exch Student, B-)<br>
+Intro to Real Estate S(Exch Student, B-)<br>
 
 <!-- outline-end -->
 

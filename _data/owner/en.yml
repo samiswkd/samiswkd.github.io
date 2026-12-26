@@ -5,7 +5,7 @@
 brand: "Seunghoon/Sam Lee"
 
 # text below the brand name
-brand_sub_text: "Biz, Econ, and Applied Statistics"
+brand_sub_text: "Biz, Econ, and Applied Statistics (planned)"
 
 # used for seo meta post author (if it's not defined in post)
 name: "Sam Lee"
@@ -19,8 +19,7 @@ home:
 
 # about page sub title
 about:
-  sub_title: "Mostly publishing my Lit reviews on academic papers for fun. 
-  Trying my best to write things in English, but it'll be easier to understand the Korean ver."
+  sub_title: "I write about papers I read for fun and share my course notes and projects. I’m practicing writing in English, so some posts may be clearer in Korean."
 
 # if you don't want to add copyright year, comment or leave it blank.
 # the year during which the claimed copyright for the work was first asserted.
@@ -43,7 +42,7 @@ creative_commons:
 # seo meta this is needed for each language
 # If meta_description is not defined in front matter, it's created from (post / page) content,
 # if it has no content, this will be used for page description. It is also used in manifest.json
-meta_common_description: "Your meta description."
+meta_common_description: "Course notes, finance projects, and personal stories by Seunghoon (Sam) Lee."
 
 # contact options (side nav bottom and about page)
 # the order of the items will be shown as here.

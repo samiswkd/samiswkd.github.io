@@ -7,9 +7,9 @@ title: "한은 경영직렬 메모장"
 # if not specified, .name will be used from _data/owner/[language].yml
 author: "이승훈"
 # multiple category is not supported
-category: auto generated
+category: 시험 준비
 # multiple tag entries are possible
-tags: [jekyll, example post]
+tags: [한국은행, 경영직렬, 공부 기록]
 # thumbnail image for post
 img: ":BOK.jpg"
 # disable comments on this page

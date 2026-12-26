@@ -1,15 +1,15 @@
 ---
 # multilingual page pair id, this must pair with translations of this page. (This name must be unique)
 lng_pair: id_en_test_1
-title: "Other Classes Note"
+title: "Notes from Other Courses"
 
 # post specific
 # if not specified, .name will be used from _data/owner/[language].yml
 author: "Sam Lee"
 # multiple category is not supported
-category: auto generated
+category: Course Notes
 # multiple tag entries are possible
-tags: [jekyll, sample]
+tags: [statistics, linear algebra, optimization, time series]
 # thumbnail image for post
 img: "/assets/img/posts/post_pic1.jpg"
 # disable comments on this page
@@ -43,19 +43,19 @@ date: 2026-10-02 15:20:03 +0900
 
 <!-- outline-start -->
 
-I uploaded notes about some other courses classes I've taken for a while now
+Here are my notes from a few other courses I’ve taken.
 <br>
-Feel free to come and look at my materials!
+Feel free to take a look!
 <br>
-As a side note, the notes are listed in chronological order.
+The most recent semester comes first.
 <br>
-[Intro To Optimization Theory for DataScience(데이터사이언스를위한최적화개론, STAT4123)](/assets/pdf/IntroToOpt_Yonsei_26S.pdf)
+[Introduction to Optimization Theory for Data Science (데이터사이언스를위한최적화개론, STAT4123)](/assets/pdf/IntroToOpt_Yonsei_26S.pdf)
 <br>
-[Linear Algebra(선형대수학, STAT2123)](/assets/pdf/LA_Yonsei_26S.pdf)
+[Linear Algebra (선형대수학, STAT2123)](/assets/pdf/LA_Yonsei_26S.pdf)
 <br>
-[Mathematical Statistics(수리통계학(2), STAT3109)](/assets/pdf/MathStat2_Yonsei_25F.pdf)
+[Mathematical Statistics (수리통계학(2), STAT3109)](/assets/pdf/MathStat2_Yonsei_25F.pdf)
 <br>
-[Time Series Analysis(시계열분석, STAT3110)](/assets/pdf/TimeseriesAnalysis_Yonsei_25F.pdf)
+[Time Series Analysis (시계열분석, STAT3110)](/assets/pdf/TimeseriesAnalysis_Yonsei_25F.pdf)
 
 
 <!-- outline-end -->
