@@ -30,6 +30,15 @@ page_data:
 
   list:
 
+    - type: id_contest
+      project_name: "지수 집중과 반복되는 사이드카"
+      project_excerpt: "2026년 코스피 사이드카 발동 기록과 경보 피로 가설의 실증 가능성을 분석합니다."
+      project_url: "/sidecar/"
+      project_label: "연구 사이트와 데이터 보기"
+      date: "2026-12-29"
+      post: |
+        [연구 사이트와 데이터 보기](/sidecar/)
+
     - type: id_yform
       project_name: "SCM을 활용한 코리안 디스카운트 이벤트 분석과 CVaR 포트폴리오 리밸런싱"
       project_excerpt: "Y-FoRM에서 진행한 세 번째 프로젝트입니다. UC Berkeley 교환학생 시절 쓴 소논문을 바탕으로 데이터와 분석 방법을 바꿔 연구를 발전시켰습니다."

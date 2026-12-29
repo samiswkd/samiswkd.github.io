@@ -27,6 +27,15 @@ page_data:
 
   list:
 
+    - type: id_contest
+      project_name: "When Giants Cry Wolf"
+      project_excerpt: "KOSPI sidecars, index concentration and repeated warnings. Explore the 2026 register and pilot tests."
+      project_url: "/sidecar/"
+      project_label: "Explore the research site"
+      date: "2026-12-29"
+      post: |
+        [Explore the research site](/sidecar/)
+
     - type: id_yform
       project_name: "Korea Discount Events Using Synthetic Control and CVaR Rebalancing"
       project_excerpt: "My third Y-FoRM project builds on the paper I wrote as an exchange student at UC Berkeley, using a new dataset and a different method."

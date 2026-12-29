@@ -61,10 +61,14 @@ layout: default
             <p class="category">#{{ category.title }}</p>
           </div>
           <hr>
+          {% if list.project_url %}
+          <a href="{{ list.project_url | relative_url }}">{{ list.project_label }}</a>
+          {% else %}
           <a href="javascript:void(0);" class="read-more-less" role="button" rel="nofollow">
             <div class="read-more"><i class="fa fa-angle-double-down fa-fw" aria-hidden="true"></i>{{ site.data.lang[lng].projects.read_more_text }}</div>
             <div class="read-less"><i class="fa fa-angle-double-up fa-fw" aria-hidden="true"></i>{{ site.data.lang[lng].projects.read_less_text }}</div>
           </a>
+          {% endif %}
         </div>
       </div>
       <div class="row">

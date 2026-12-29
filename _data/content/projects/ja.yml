@@ -12,6 +12,9 @@ page_data:
     back_color: "lightblue"
 
   category:
+    - title: "研究"
+      type: id_contest
+      color: "#294e7c"
     - title: "例"
       type: id_example
       color: "gray"
@@ -23,6 +26,15 @@ page_data:
       color: "#2FD0ED"
 
   list:
+
+    - type: id_contest
+      project_name: "指数集中とサイドカーの繰り返し発動"
+      project_excerpt: "2026年の韓国株式市場の発動記録と予備分析を公開しています。"
+      project_url: "/sidecar/"
+      project_label: "研究サイトとデータを見る"
+      date: "2026-12-29"
+      post: |
+        [研究サイトとデータを見る](/sidecar/)
     # example
     - type: id_example
       project_name: "サンプルプロジェクト"
