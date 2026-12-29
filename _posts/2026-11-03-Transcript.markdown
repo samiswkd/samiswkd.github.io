@@ -88,14 +88,14 @@ Intro to Real Estate S(Exch Student, B-)<br>
 
 Selected coursework, on Yonsei's 4.30 scale (equal weight per listed course).
 
-| Field | With S/U (S excluded) | Without S/U (underlying letter grades) |
-| :--- | ---: | ---: |
-| Econ | 4.03 (9 courses) | 3.75 (11 courses) |
-| Stat | 4.20 (6 courses) | 3.98 (9 courses) |
-| Biz | 4.12 (5 courses) | 3.88 (6 courses) |
-| All three fields | 4.11 (20 courses) | 3.86 (26 courses) |
+| Field | With S/U (S excluded) | Without S/U (excluding exchange) | Without S/U (including exchange) |
+| :--- | ---: | ---: | ---: |
+| Econ | 4.03 (9 courses) | 4.03 (9 courses) | 3.75 (11 courses) |
+| Stat | 4.20 (6 courses) | 3.98 (9 courses) | 3.98 (9 courses) |
+| Biz | 4.12 (5 courses) | 4.12 (5 courses) | 3.88 (6 courses) |
+| All three fields | 4.11 (20 courses) | 4.03 (23 courses) | 3.86 (26 courses) |
 
-The second column excludes S grades from GPA; the third uses the underlying letter grades shown in parentheses, including exchange-course grades converted to the 4.30 scale as listed above. Intro to FinEngineering is excluded from both calculations because no underlying letter grade is listed. The combined row covers the three fields only, not the separately listed Analysis course. These are informal averages of the selected courses, not the official cumulative GPA for the degree.
+With S/U excludes S grades from GPA. Without S/U (excluding exchange) uses the known underlying Yonsei letter grades but excludes exchange courses; the third GPA column additionally uses the exchange-course letter grades shown above, converted to the 4.30 scale as listed. Intro to FinEngineering is excluded from all calculations because no underlying letter grade is listed. The combined row covers the three fields only, not the separately listed Analysis course. These are informal averages of the selected courses, not the official cumulative GPA for the degree.
 
 *Updated December 29, 2026.*
 
