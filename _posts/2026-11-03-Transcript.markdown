@@ -45,7 +45,7 @@ date: 2026-11-03 10:20:03 +0900
 
 Here are the grades I earned in selected courses, grouped by field.
 <br>
-Analysis(해석학) -
+Analysis(해석학(1)) A0
 
 ### Econ
 Intro to MicroEcon(미시경제원론) A0 <br>
@@ -58,7 +58,7 @@ Math for Econ2(경제수학(2)) A0<br>
 Monetary Econ(화폐금융론) A-<br>
 Econometrics(계량경제학(1)) A-<br>
 Intro to FinEngineering(금융공학의이해(1)) S<br>
-Algo for FinEngineering(인공지능과 금융공학) -<br>
+Algo for FinEngineering(인공지능과 금융공학) A0<br>
 <br>
 Algorithmic Econ S(Exch Student, D0)<br>
 Topics in Econ Research S(Exch Student, A0)<br>
@@ -73,7 +73,7 @@ MathStat2 (수리통계학(2)) A+<br>
 Multivariate Stat Analysis (다변량통계분석) S(A0)<br>
 Time Series Analysis (시계열분석) A+<br>
 Intro to Optimization (데이터사이언스를위한최적화개론) S(B+)<br>
-Regression Analysis(회귀분석) -<br>
+Regression Analysis(회귀분석) A+<br>
 <br>
 
 ### Biz
@@ -83,6 +83,21 @@ Financial Mgmt(재무관리) A0<br>
 Investment Theory(투자론) A0<br>
 Math for Biz(경영수학(1)) A0<br>
 Intro to Real Estate S(Exch Student, B-)<br>
+
+### Cumulative GPA by field
+
+Selected coursework, on Yonsei's 4.30 scale (equal weight per listed course).
+
+| Field | With S/U (S excluded) | Without S/U (underlying letter grades) |
+| :--- | ---: | ---: |
+| Econ | 4.03 (9 courses) | 3.75 (11 courses) |
+| Stat | 4.20 (6 courses) | 3.98 (9 courses) |
+| Biz | 4.12 (5 courses) | 3.88 (6 courses) |
+| All three fields | 4.11 (20 courses) | 3.86 (26 courses) |
+
+The second column excludes S grades from GPA; the third uses the underlying letter grades shown in parentheses, including exchange-course grades converted to the 4.30 scale as listed above. Intro to FinEngineering is excluded from both calculations because no underlying letter grade is listed. The combined row covers the three fields only, not the separately listed Analysis course. These are informal averages of the selected courses, not the official cumulative GPA for the degree.
+
+*Updated December 29, 2026.*
 
 <!-- outline-end -->
 
