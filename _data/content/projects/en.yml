@@ -28,6 +28,15 @@ page_data:
   list:
 
     - type: id_contest
+      project_name: "Political Pressure, Central Bank Responses, and Financial Markets"
+      project_excerpt: "Korean central bank relocation news, timestamped market windows and a reproducible pilot."
+      project_url: "/bok/"
+      project_label: "Explore the study and pilot"
+      date: "2026-12-30"
+      post: |
+        [Explore the study and pilot](/bok/pilot.html)
+
+    - type: id_contest
       project_name: "When Giants Cry Wolf"
       project_excerpt: "KOSPI sidecars, index concentration and repeated warnings. Explore 98 events in 2008, 2020 and 2026."
       project_url: "/sidecar/"

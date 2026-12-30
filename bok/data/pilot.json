@@ -1,0 +1,169 @@
+{
+  "summary": {
+    "events": 10,
+    "timed": 9,
+    "binder_quarters": 34,
+    "binder_positive": [
+      "2013Q2",
+      "2016Q3"
+    ],
+    "coding": {
+      "core": 2,
+      "response": 3,
+      "signal": 3,
+      "exclude": 1,
+      "pending": 1
+    },
+    "complete_months": 0,
+    "windows": {
+      "fx_5m_krw": {
+        "n": 7,
+        "median": 0.45
+      },
+      "fx_15m_krw": {
+        "n": 7,
+        "median": 0.52
+      },
+      "fx_30m_krw": {
+        "n": 7,
+        "median": 0.0
+      },
+      "bond_bp": {
+        "n": 9,
+        "median": -0.2
+      }
+    }
+  },
+  "rows": [
+    {
+      "date": "2026-12-16",
+      "event": "한은의 2029년 세종 이전 가능성 논의 보도",
+      "actor": "언론",
+      "report_kst": "2026-12-16 11:28",
+      "source": "https://www01.economist.co.kr/article/view/ecn202612160024",
+      "fx_5m_krw": 1.22,
+      "fx_15m_krw": -0.9,
+      "fx_30m_krw": -2.0,
+      "bond_before_kst": "2026-12-15 16:00",
+      "bond_after_kst": "2026-12-16 11:30",
+      "bond_bp": -3.4
+    },
+    {
+      "date": "2026-12-16",
+      "event": "신현송 총재, 본점 이전 반대",
+      "actor": "한국은행",
+      "report_kst": "2026-12-16 15:33",
+      "source": "https://www.yna.co.kr/view/AKR20261216138400002",
+      "fx_5m_krw": 0.99,
+      "fx_15m_krw": 1.2,
+      "fx_30m_krw": 0.16,
+      "bond_before_kst": "2026-12-16 11:30",
+      "bond_after_kst": "2026-12-16 16:00",
+      "bond_bp": -2.2
+    },
+    {
+      "date": "2026-12-16",
+      "event": "총리실, 이전계획 발표 일정 공개",
+      "actor": "정부",
+      "report_kst": "2026-12-16 18:58",
+      "source": "https://www.yna.co.kr/view/AKR20261216175700001",
+      "fx_5m_krw": 0.12,
+      "fx_15m_krw": 0.52,
+      "fx_30m_krw": -0.48,
+      "bond_before_kst": "2026-12-16 16:00",
+      "bond_after_kst": "2026-12-17 11:30",
+      "bond_bp": 2.1
+    },
+    {
+      "date": "2026-12-19",
+      "event": "지도부 회의와 직원 토론",
+      "actor": "한국은행",
+      "report_kst": "2026-12-19 22:38",
+      "source": "https://www.ytn.co.kr/_ln/0102_202612192238509599",
+      "fx_5m_krw": null,
+      "fx_15m_krw": null,
+      "fx_30m_krw": null,
+      "bond_before_kst": "2026-12-18 16:00",
+      "bond_after_kst": "2026-12-21 11:30",
+      "bond_bp": -0.2
+    },
+    {
+      "date": "2026-12-19",
+      "event": "이재명, X에서 이전 협조 요청",
+      "actor": "이재명 대통령",
+      "report_kst": "2026-12-19 05:47",
+      "source": "https://www.yna.co.kr/amp/view/AKR20261219005200001",
+      "fx_5m_krw": 0.45,
+      "fx_15m_krw": 0.83,
+      "fx_30m_krw": 0.89,
+      "bond_before_kst": "2026-12-18 16:00",
+      "bond_after_kst": "2026-12-21 11:30",
+      "bond_bp": -0.2
+    },
+    {
+      "date": "2026-12-20",
+      "event": "이재명, X에서 입지와 독립성 재언급",
+      "actor": "이재명 대통령",
+      "report_kst": "2026-12-20 10:36",
+      "source": "https://www.yna.co.kr/amp/view/AKR20261220020000001",
+      "fx_5m_krw": null,
+      "fx_15m_krw": null,
+      "fx_30m_krw": null,
+      "bond_before_kst": "2026-12-18 16:00",
+      "bond_after_kst": "2026-12-21 11:30",
+      "bond_bp": -0.2
+    },
+    {
+      "date": "2026-12-22",
+      "event": "직원·노조, 본점 앞 반대 집회",
+      "actor": "노동조합",
+      "report_kst": "",
+      "source": "https://m.mk.co.kr/news/economy/12240116",
+      "fx_5m_krw": null,
+      "fx_15m_krw": null,
+      "fx_30m_krw": null,
+      "bond_before_kst": "",
+      "bond_after_kst": "",
+      "bond_bp": null
+    },
+    {
+      "date": "2026-12-23",
+      "event": "세종 이전 계획 발표",
+      "actor": "정부",
+      "report_kst": "2026-12-23 10:28",
+      "source": "https://weekly.khan.co.kr/article/202612231028001",
+      "fx_5m_krw": 1.05,
+      "fx_15m_krw": 2.96,
+      "fx_30m_krw": 0.0,
+      "bond_before_kst": "2026-12-22 16:00",
+      "bond_after_kst": "2026-12-23 11:30",
+      "bond_bp": 0.8
+    },
+    {
+      "date": "2026-12-23",
+      "event": "법 개정 과정에서 입장 설명",
+      "actor": "한국은행",
+      "report_kst": "2026-12-23 10:55",
+      "source": "https://www.yna.co.kr/view/AKR20261223072300002",
+      "fx_5m_krw": -0.71,
+      "fx_15m_krw": 0.19,
+      "fx_30m_krw": 1.17,
+      "bond_before_kst": "2026-12-22 16:00",
+      "bond_after_kst": "2026-12-23 11:30",
+      "bond_bp": 0.8
+    },
+    {
+      "date": "2026-12-23",
+      "event": "긴급 간부회의 내용 보도",
+      "actor": "한국은행",
+      "report_kst": "2026-12-23 17:17",
+      "source": "https://www.news1.kr/economy/trend/6396987",
+      "fx_5m_krw": -0.01,
+      "fx_15m_krw": 0.36,
+      "fx_30m_krw": -0.61,
+      "bond_before_kst": "2026-12-23 16:00",
+      "bond_after_kst": "2026-12-24 11:30",
+      "bond_bp": 0.6
+    }
+  ]
+}

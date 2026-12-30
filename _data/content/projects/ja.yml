@@ -28,6 +28,15 @@ page_data:
   list:
 
     - type: id_contest
+      project_name: "政治的圧力と中央銀行の対応、金融市場"
+      project_excerpt: "韓国銀行の移転報道と為替・国債利回りの変化を検証した予備分析。"
+      project_url: "/bok/"
+      project_label: "研究サイトと予備分析を見る"
+      date: "2026-12-30"
+      post: |
+        [研究サイトと予備分析を見る](/bok/pilot.html)
+
+    - type: id_contest
       project_name: "指数集中とサイドカーの繰り返し発動"
       project_excerpt: "2008年・2020年・2026年の韓国株式市場の発動記録98件と予備分析を公開しています。"
       project_url: "/sidecar/"
