@@ -1,17 +1,15 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보도 시각과 시장 관측 | 한국은행 연구 파일럿</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#193c37;font:16px/1.65 system-ui,sans-serif}main,header{max-width:1100px;margin:auto;padding:22px clamp(16px,4vw,48px)}header,nav{display:flex;gap:20px;flex-wrap:wrap}header{border-bottom:1px solid #cbd1c6;justify-content:space-between}a{color:#185d52;text-underline-offset:4px}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.06em;line-height:1.18}h2{font-size:22px;margin-top:34px}p{max-width:78ch}.box{overflow:auto;background:#fffefa;border:1px solid #d0d8ce;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px 13px;text-align:left;border-bottom:1px solid #e2e5dc;white-space:nowrap}td:first-child{white-space:normal;min-width:180px}small{color:#53675d}nav{margin:18px 0}#status{font-weight:600}
-</style><header><a href="./">← 사건 타임라인과 선행연구</a><a href="https://github.com/samiswkd/samiswkd.github.io/tree/main/bok">GitHub 프로젝트 ↗</a></header><main>
-<small>한국은행 독립성 연구 · 2026년 12월 공개 파일럿</small><h1>최초 보도 전후,<br>시장의 변화를 측정할 수 있는가?</h1>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보도 시각과 시장 관측 | 한국은행 연구 파일럿</title><link rel="stylesheet" href="../research/profile.css"><link rel="stylesheet" href="study.css"><header><div class="masthead"><a class="name" href="../research/">Seunghoon Lee <span>Research</span></a><nav><a href="./#design">연구 설계</a><a href="./#timeline">사건 기록</a><a href="./#literature">선행연구</a><a href="pilot.html">파일럿</a><a href="pilot.html#replicate">자료</a></nav></div></header><main>
+<small class="eyebrow">한국은행 독립성 연구 · 2026년 12월 공개 파일럿</small><h1>최초 보도 전후,<br>시장의 변화를 측정할 수 있는가?</h1>
 <p>본점 이전 보도, 정부 발표, 대통령 발언과 한국은행의 대응을 담은 12월 16~23일 편집 사건 목록을 동결했다. 각 사건에서 확인한 가장 이른 기사 입력 시각을 서울 시간으로 맞추고, 환율과 국고채 수익률이 양쪽에서 관측되는지 시험했다.</p>
-<nav><a href="#measurement">분류 검증</a><a href="#window">시간창 민감도</a><a href="#events">사건별 결과</a><a href="#replicate">재현 자료</a></nav>
-<h2 id="measurement">정치적 압력의 분류</h2><p id="classification"></p><p>역대 국내 발언의 시범 코딩 표본과 12월 시장 파일럿은 각각 선정했다. 국내 기록에서 검색을 완료한 달은 아직 없어 월별 압력 지수는 결측으로 보존했다. 입지 관련 요구는 통화완화·긴축 요구와 별도 항목으로 기록한다.</p>
-<h2 id="window">시간창을 바꾸면</h2><p id="status" aria-live="polite">분석 결과를 불러오는 중…</p><div class="box"><table><thead><tr><th>사건 전후 구간</th><th>계산 가능 사건</th><th>변화 중앙값</th></tr></thead><tbody id="windows"></tbody></table></div>
+<nav class="links"><a href="#measurement">분류 검증</a><a href="#window">시간창 민감도</a><a href="#events">사건별 결과</a><a href="#replicate">재현 자료</a></nav>
+<section><h2 id="measurement">정치적 압력의 분류</h2><p id="classification"></p><p>역대 국내 발언의 시범 코딩 표본과 12월 시장 파일럿은 각각 선정했다. 국내 기록에서 검색을 완료한 달은 아직 없어 월별 압력 지수는 결측으로 보존했다. 입지 관련 요구는 통화완화·긴축 요구와 별도 항목으로 기록한다.</p>
+</section><section><h2 id="window">시간창을 바꾸면</h2><p id="status" aria-live="polite">분석 결과를 불러오는 중…</p><div class="box"><table><thead><tr><th>사건 전후 구간</th><th>계산 가능 사건</th><th>변화 중앙값</th></tr></thead><tbody id="windows"></tbody></table></div>
 <p>환율은 각 경계 바깥의 가장 가까운 5분봉 시가를 사용했다. 구간 안에 5분봉이 하나라도 빠지면 제외했다. 양수는 달러당 원화 가격 상승이다. 국고채는 보도 직전과 보도 시각 이후 첫 최종호가수익률의 차이다. 주말과 장 마감 뒤 보도는 관측 사이에 며칠이 포함될 수 있다.</p>
-<h2 id="events">사건별 결과</h2><p>사건명을 누르면 기준 기사로 이동한다. 금리의 두 날짜가 같은 사건은 동일한 호가 변화가 중복될 수 있다. 표의 ‘—’는 관측 부족을 뜻한다.</p>
+</section><section><h2 id="events">사건별 결과</h2><p>사건명을 누르면 기준 기사로 이동한다. 금리의 두 날짜가 같은 사건은 동일한 호가 변화가 중복될 수 있다. 표의 ‘—’는 관측 부족을 뜻한다.</p>
 <div class="box"><table><thead><tr><th>사건</th><th>보도 시각 KST</th><th>환율 ±15분 (원)</th><th>국고채 (bp)</th><th>호가 기준 시각 KST</th></tr></thead><tbody id="records"></tbody></table></div>
 <h2>무엇까지 해석할 수 있나</h2><p>이 표본은 한 논쟁의 연속된 보도를 담고 있다. 전후 변화에는 다른 정책·거시 뉴스도 반영되며 사건 시간창도 서로 겹친다. 결과는 자료 연결 가능성과 측정 창의 민감도를 보여준다. 인과효과와 국제 비교는 후속 분석 과제다.</p>
-<h2 id="replicate">데이터와 재현</h2><nav><a href="data/pilot.csv" download>사건별 결과 CSV ↓</a><a href="replication.zip" download>데이터·분석 코드 ZIP ↓</a><a href="data/Review.md">예비 문헌고찰</a><a href="data/README.md">사건 분류 지침</a><a href="data/monthly.csv">월별 시범 지수</a></nav>
-<p>압축을 풀고 <code>python3 replication/pilot.py</code>를 실행하면 동봉된 관측값으로 같은 표를 다시 계산한다.</p></main>
+</section><section><h2 id="replicate">데이터와 재현</h2><nav class="links"><a href="data/pilot.csv" download>사건별 결과 CSV ↓</a><a href="replication.zip" download>데이터·분석 코드 ZIP ↓</a><a href="https://github.com/samiswkd/samiswkd.github.io/blob/main/bok/data/Review.md">예비 문헌고찰</a><a href="https://github.com/samiswkd/samiswkd.github.io/blob/main/bok/data/README.md">사건 분류 지침</a><a href="data/monthly.csv">월별 시범 지수</a></nav>
+<p>압축을 풀고 <code>python3 replication/pilot.py</code>를 실행하면 동봉된 관측값으로 같은 표를 다시 계산한다.</p></section></main>
 <script>
 const field=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 function row(id,cells){let tr=field('tr','');for(const cell of cells){let td=field('td','');td.append(cell);tr.append(td)}document.getElementById(id).append(tr)}
