@@ -32,7 +32,7 @@ page_data:
 
     - type: id_contest
       project_name: "지수 집중과 반복되는 사이드카"
-      project_excerpt: "2026년 코스피 사이드카 발동 기록과 경보 피로 가설의 실증 가능성을 분석합니다."
+      project_excerpt: "2008·2020·2026년 코스피 사이드카 98건으로 초과 집중도와 경보 피로의 관계를 검토합니다."
       project_url: "/sidecar/"
       project_label: "연구 사이트와 데이터 보기"
       date: "2026-12-29"

@@ -15,56 +15,79 @@ button:hover,button:focus-visible{background:#edf3f9}td button{padding:0;border:
 .scroll{overflow:auto;margin:12px 0;max-height:455px}table{border-collapse:collapse;width:100%;white-space:nowrap;font:14px/1.6 Arial;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #dee5eb;padding:9px 8px}th{position:sticky;top:0;background:#f1f5f7}td:first-child,th:first-child{text-align:left}
 tr:hover,tr.chosen{background:#ebf3f8}summary{cursor:pointer;color:#294e7c;font-weight:bold;margin:16px 0}.eq{font:italic 20px/1.6 Georgia;color:#1e4365;margin:15px 0}li{margin-bottom:9px}figure{margin:20px 0}footer{margin:48px 0 0;border-top:1px solid #ccc;padding-top:18px}
 @media(max-width:600px){.stats>div{width:46%}.lead{font-size:17px}section{margin-top:36px}.controls{gap:8px}.name span{display:none}svg text{font-size:12px}nav{flex-wrap:wrap}}
+h1{font-size:clamp(34px,6vw,55px)}.series{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}.series b{font-weight:500;font-size:14px}
+#fig svg{touch-action:pan-y}dt{color:#214975}dd{max-width:760px}.stats strong{font-variant-numeric:tabular-nums}
+@media(max-width:560px){.scroll{max-height:395px}.series{gap:13px}.masthead nav{gap:12px}}
 </style>
 <header><div class="masthead"><a class="name" href="../research/">Seunghoon Lee <span>Research</span></a><nav><a href="#pilot">파일럿</a><a href="#data">발동 기록</a><a href="#design">연구 설계</a><a href="#files">자료</a></nav></div></header>
 <main>
-<p class="eyebrow">KOREA · MARKET MICROSTRUCTURE &nbsp; / &nbsp; RESEARCH NOTE 01</p>
+<p class="eyebrow">RESEARCH NOTE 02　 /　 MARKET MICROSTRUCTURE</p>
 <h1>When Giants Cry&nbsp;Wolf</h1>
-<p class="lead">삼성전자와 SK하이닉스가 지수를 움직여 사이드카가 자주 발동되면, 다음에 시장 전체가 흔들릴 때 경고의 효과가 약해질까?</p>
-<p class="muted">2026. 1. 1. – 12. 29. 장 마감 · 유가증권시장 · 공개자료 파일럿</p>
-<div class="stats"><div><strong>65</strong><span>KRX 발동 공시</span></div><div><strong class="buy">30</strong><span>매수 제한</span></div><div><strong class="sell">35</strong><span>매도 제한</span></div><div><strong>25</strong><span>09시 11분 이전</span></div></div>
-<figure><div id="timeline"></div><figcaption>발동 당시 공시된 선물 등락률(%) · 위쪽은 매수, 아래쪽은 매도 제한입니다. 막대를 선택하면 아래에서 해당 공시를 볼 수 있습니다.</figcaption></figure>
-<p><b>예비 결론</b>　같은 횟수로 발동된 사례 사이에도 과거 충격의 구성은 달랐습니다. 하지만 횟수를 고정하면 누적 집중도 분산의 1.51%만 남았습니다. 이 자료로는 경보 피로의 크기나 방향을 판정하기 어렵습니다.</p>
-<details lang="en"><summary>English abstract</summary><p>This pilot links 65 KOSPI sidecar notices through December 29, 2026 to dated ACE 200 equity baskets and opening returns. Only 1.51% of the variance in cumulative two-stock concentration remains within exact prior alert counts. Seven pairs survive the comparison filters. These diagnostics assess support for a future study of warning fatigue. Opening prices cannot establish what triggered an intraday intervention or how investors responded.</p></details>
-<section id="pilot"><p class="eyebrow">01 &nbsp; / &nbsp; COMMON SUPPORT</p><h2>발동 횟수가 같을 때, 과거 충격은 얼마나 달랐나</h2>
-<p>가로축은 직전 20거래일의 발동 횟수 F20입니다. 세로축은 그때마다 발동 방향으로 움직인 종목들의 가중 기여분 중 두 기업이 차지한 비율을 더한 CF20입니다. 같은 세로줄의 점을 비교하세요.</p>
-<div class="controls"><select id="mode" aria-label="세로축"><option value="raw">누적 집중도 CF20</option><option value="within">같은 횟수 그룹의 평균 대비 편차</option></select><select id="basis" aria-label="가격 기준"><option value="open">시가 기준</option><option value="close">종가 기준 · 사후 비교</option></select><span class="key"><b class="buy">● 매수</b><b class="sell">● 매도</b></span></div>
-<figure><div id="scatter"></div><figcaption id="caption"></figcaption></figure>
-<div class="readout" id="readout" aria-live="polite"></div>
-<h3>비교 가능한 사건을 좁혀 가면</h3>
-<div id="funnel"></div>
-<p class="muted">쌍은 같은 발동 횟수를 경험한 두 발동일입니다. 사건을 중복 사용하며 미발동 대조군이 아닙니다. 20거래일 간격은 각 쌍 안에서 두 과거 관측창이 겹치지 않게 합니다.</p>
-<label>조건을 통과한 사례 <select id="pair"></select></label><div id="compare" class="scroll"></div>
-<p>7쌍 중 5쌍은 시가 기준 CF20 차이가 0.5 이상입니다. 두 사건과 각 과거 관측창에서 시가 바스켓의 방향이 발동 방향과 다른 사례를 제외하면 6쌍, 그중 0.5 이상은 4쌍입니다. 0.5는 탐색용 기준입니다.</p>
-<details><summary>민감도와 표본 제약</summary>
-<p>발동 횟수별 평균을 빼고 남은 제곱합을 전체 제곱합으로 나눴습니다. 시가 기준 F20과 CF20의 상관계수는 0.990, 그룹 내 편차의 표준편차는 0.340입니다. 월·방향·시간대·선물 등락률 절댓값·직전 변동성·CB 발생일을 추가로 통제하면 잔차 표준편차는 0.123입니다. 표본이 작아 통제변수 추가로 변이를 지나치게 제거할 수 있습니다.</p>
-<p>기간을 5·10·20·40·60거래일로 바꾸면 잔여 분산 비율은 7.68%, 3.42%, 1.51%, 0.59%, 0.81%입니다. 60일은 전년도 발동 이력 때문에 첫 사건을 제외했습니다. 종가로 다시 계산한 20일 비율은 2.24%입니다.</p>
-<p>시가와 종가의 사건별 집중도 상관은 0.261입니다. 4월 2일, 7월 29일, 12월 4일은 시가 바스켓 방향이 발동과 반대였습니다. 이 사건과 이전 20일에 이들을 포함한 사례를 빼면 54건에서 1.12%가 남습니다. 실제 발동 직전 자료로 재검증해야 합니다.</p></details></section>
-<section id="data"><p class="eyebrow">02 &nbsp; / &nbsp; EVENT REGISTER</p><h2>발동 기록과 공시 원문</h2>
-<p>날짜를 선택하면 두 기업의 기여도와 나머지 종목 수익률을 볼 수 있습니다. 선물 등락률과 시각은 KRX 공시값이며 주식 수익률은 전일 종가 대비 시가입니다.</p>
-<div class="controls"><select id="direction" aria-label="방향"><option value="">매수·매도 전체</option><option value="Buy">매수</option><option value="Sell">매도</option></select><select id="month" aria-label="월"><option value="">전체 월</option></select><label><input type="checkbox" id="early"> 09:11 이전</label><span id="count"></span></div>
+<p class="lead">소수 대형주가 평소 비중보다 큰 폭으로 지수를 움직인 경험이 반복되면, 다음 사이드카의 안정화 효과는 약해질까?</p>
+<p class="muted">코스피 · 2008년, 2020년, 2026년 12월 29일 장 마감까지　 <a href="2026.html">2026년 ACE 200 원본 분석 ↗</a></p>
+<div class="stats"><div><strong>98</strong><span>발동 사건</span></div><div><strong>9쌍</strong><span>엄격한 조건을 통과한 발동일</span></div><div><strong>+0.94%</strong><span>연도 확장으로 늘어난 EF20 잔차제곱합</span></div></div>
+<p style="margin-top:22px"><b>사건은 33건 늘었지만 같은 조건에서 비교할 수 있는 정보는 거의 늘지 않았습니다.</b> 직전 발동 횟수와 누적 초과 집중도의 상관은 0.889에서 0.340으로 낮아졌습니다. 하지만 2008년과 2026년의 관계가 서로 반대여서 생긴 변화가 큽니다. 이 결과만으로 경보 피로를 판단할 수 없습니다.</p>
+<div class="controls"><select id="measure" aria-label="집중도 변수"><option value="EF20">누적 초과 집중도 EF20</option><option value="CF20">누적 집중도 CF20</option></select><select id="price" aria-label="수익률 기준"><option value="open">시가</option><option value="close">종가 · 사후 민감도</option></select><label><input type="checkbox" id="demean"> 연도·횟수별 평균 제거</label></div>
+<figure><div id="fig"></div><div class="series"><b style="color:#a34c25">● 2008년 · 26건</b><b style="color:#087867">▲ 2020년 · 7건</b><b style="color:#24568d">■ 2026년 · 65건</b></div><figcaption>가로축은 직전 20거래일 발동 횟수 F20입니다. 같은 색과 같은 횟수에서 세로로 벌어진 폭이 비교할 수 있는 차이입니다. 점을 선택하거나 표에서 개별 값을 확인하세요.</figcaption></figure>
+<div id="hint" class="readout" aria-live="polite"></div>
+<p class="links"><a href="#design">C, W, E, F, CF, EF의 의미 ↓</a><a href="history.csv" download>98건 CSV</a><a href="panel.zip" download>재현 패키지</a></p>
+<details lang="en"><summary>English abstract</summary><p>We reconstruct 98 KOSPI sidecars using a common, prior-capitalization basket across 2008, 2020 and 2026. Excess concentration subtracts the two largest firms’ weight from their share of direction-aligned contributions. Expanding the sample adds only 0.94% to the residual sum of squares of cumulative excess concentration within year and prior alert count. Opposite within-year correlations make the pooled association misleading. This is a support diagnostic using daily prices. It does not estimate investor fatigue or causal effects.</p></details>
+<section id="pilot"><p class="eyebrow">01　 /　 IDENTIFICATION PILOT</p>
+<h2>초과 집중도는 발동 횟수와 얼마나 구분되나</h2>
+<p>모든 연도에서 전일 유가증권시장 시가총액 상위 200종목을 같은 절차로 선정했습니다. 먼저 2026년 안에서 변수를 바꾸고, 그 다음 과거 표본을 추가했습니다. 아래 표는 시가 기준입니다.</p>
+<div class="scroll"><table><thead><tr><th>표본 · 변수</th><th>건수</th><th>F와 상관</th><th>잔여 분산 비율</th><th>잔차 표준편차</th><th>잔차제곱합</th></tr></thead>
+<tbody>
+<tr><td>2026 · CF20</td><td>65</td><td>0.986</td><td>1.90%</td><td>0.362</td><td>8.511</td></tr>
+<tr><td>2026 · EF20</td><td>65</td><td>0.889</td><td>16.13%</td><td>0.243</td><td>3.825</td></tr>
+<tr><td>2008 · EF20</td><td>26</td><td>−0.975</td><td>0.95%</td><td>0.037</td><td>0.036</td></tr>
+<tr><td>2020 · EF20</td><td>7</td><td>−0.365</td><td>0%</td><td>0</td><td>0</td></tr>
+<tr><td>통합 · CF20</td><td>98</td><td>0.716</td><td>1.08%</td><td>0.295</td><td>8.540</td></tr>
+<tr class="chosen"><td>통합 · EF20</td><td>98</td><td>0.340</td><td>5.34%</td><td>0.199</td><td>3.861</td></tr>
+</tbody></table></div>
+<p class="muted">각 사건에서 같은 연도·같은 F20 집단의 평균을 뺀 값이 잔차입니다. 잔여 분산 비율은 잔차제곱합을 전체 평균 기준 제곱합으로 나눈 값입니다. 잔차 표준편차의 분모는 사건 수입니다.</p>
+<h3>① 변수 변경</h3>
+<p>2026년 잔여 분산의 비율은 1.90%에서 16.13%로 커졌지만, 절대적인 잔차 표준편차는 작아졌습니다. EF는 기업 규모를 감안한 질문에 적합하지만 변환 자체로 외생적인 변이가 생기지는 않습니다.</p>
+<h3>② 연도 확장</h3>
+<p>2008년에는 초과 기여가 평균 −5.55%p, 2026년에는 +13.50%p였습니다. 반대 방향의 누적 관계를 합치면 전체 상관이 낮아집니다. 2020년에는 과거 발동 횟수가 1~5회인 사건이 각각 한 건이어서 같은 횟수 안에 비교할 차이가 없습니다. F20이 0인 두 사건은 EF20도 0입니다.</p>
+<p>연월·방향·개장 직후 여부·주식시장 서킷브레이커(CB) 발동일·직전 변동성까지 통제하면 EF20 잔차제곱합은 0.960에서 0.987로 약 2.8% 늘어납니다. 잔차제곱합은 설명변수의 비교 여지를 나타냅니다. 관측창이 겹치고 결과변수도 없어 실제 추정 정밀도나 인과효과의 개선율로 해석할 수 없습니다.</p>
+<h3>③ 비교 조건을 통과한 발동일</h3>
+<p>같은 연도에서 F20이 같고 1 이상인 177쌍 중 9쌍이 남았습니다. 두 관측창은 20거래일 이상 떨어져 있고 발동 방향과 개장 후 11분 전후 구분이 같으며, 직전 20일 코스피200 일별 수익률 표준편차 차이가 1%p 이하입니다. 같은 날 주식시장 CB가 발동된 경우는 제외했습니다.</p>
+<div class="scroll"><table><thead><tr><th>발동일 A</th><th>발동일 B</th><th>F20</th><th>CF20 차이</th><th>EF20 차이</th><th>방향 일치¹</th></tr></thead><tbody id="pairRows"></tbody></table></div>
+<p class="muted">¹ 두 사건과 각 과거 20거래일 발동의 시가 바스켓 방향이 모두 해당 발동 방향과 일치하는지 표시했습니다. 9쌍 중 6쌍이 남으며 모두 2026년입니다. 모두 발동일끼리의 비교입니다.</p>
+<h3>④ 미발동 비교일을 구할 수 있는가</h3>
+<p>같은 연도·F20·직전 변동성 차이 1%p 이내의 미발동일 중 발동 방향으로 현물 코스피200이 장중 전일 종가 대비 4% 이상 5% 미만 움직인 날을 찾았습니다. 후보가 있는 사건은 2008년 7건, 2020년 3건, 2026년 40건입니다. 기준을 4.5% 이상 5% 미만으로 좁히면 각각 1·2·29건으로 줄어듭니다. 선물의 60초 가격 경로가 확인되지 않아 대조군으로 확정하지 않았습니다.</p>
+<details><summary>관측 기간과 측정 방식에 따른 민감도</summary>
+<p>통합 표본에서 5·10·20·40·60거래일의 누적 초과 집중도 잔여 분산 비율은 32.17%, 15.37%, 5.34%, 1.65%, 1.77%입니다. 60일은 2025년 11월 이력 때문에 첫 2026년 사건을 뺐습니다. 짧은 기간은 별도 가설로 다루고 주 분석은 20일로 유지합니다.</p>
+<p>종가 기준 EF20 잔차제곱합은 2026년 2.050, 통합 2.121입니다. 종가는 규제 이후 정보입니다. 기존 ACE 200 방식과 새 방식의 2026년 시가 EF20 상관은 0.993입니다. 두 방식이 모두 발동 직전 충격을 정확히 측정한다는 보장은 없습니다.</p></details></section>
+<section id="data"><p class="eyebrow">02　 /　 EVENT REGISTER</p><h2>세 시기의 발동 기록</h2>
+<div class="controls"><select id="year" aria-label="연도"><option value="">모든 연도</option><option>2008</option><option>2020</option><option>2026</option></select><select id="side" aria-label="방향"><option value="">모든 방향</option><option value="Buy">매수</option><option value="Sell">매도</option></select><label><input type="checkbox" id="early"> 개장 11분 미만</label><span id="count"></span></div>
 <div class="readout" id="detail"></div>
-<div class="scroll"><table><thead><tr><th>발동일 ↓</th><th>시각 KST</th><th>제한</th><th>선물 %</th><th>집중도 %</th><th>동조율 %</th><th>F20</th><th>CF20</th><th>출처</th></tr></thead><tbody id="rows"></tbody></table></div>
-<small>† 같은 날 코스피 서킷브레이커 발동. 동시 발동을 의미하지 않습니다. 동조율은 발동 방향과 같은 방향으로 출발한 주식의 비율입니다.</small></section>
-<section id="design"><p class="eyebrow">03 &nbsp; / &nbsp; RESEARCH DESIGN</p><h2>지수 집중이 다음 경보의 효과까지 바꿀까</h2>
-<p>선물이 기준가격에서 5% 이상 움직인 상태가 1분간 지속되면 해당 방향 프로그램매매 호가의 효력이 5분간 정지됩니다. 현물시장의 다른 거래는 계속됩니다. 소수 기업에 충격이 집중돼도 다른 기업이 거래 제한을 함께 경험할 수 있습니다.</p>
-<h3>① 당일의 규제 외부효과</h3>
-<p>사전에 추정한 반도체 민감도가 낮은 기업 중 프로그램매매 의존도가 높은 기업과 낮은 기업의 스프레드·호가잔량 변화를 비교합니다. 거래 제한 때문에 유동성이 악화되거나, 충격 전파가 차단돼 개선될 수 있습니다.</p>
-<h3>② 반복 노출과 향후 안정화 효과</h3>
-<p>현재 충격이 여러 업종에 퍼진 사건에서 과거 발동 횟수가 같은데도 두 기업의 과거 기여가 클수록 규제의 추가 안정화 효과가 약해지는지 검정합니다. 집중 충격도 실제 위기로 번질 수 있어 오경보로 분류하지 않습니다.</p>
-<div class="eq">Sₑ = α + β₁ F20ₑ + β₂ CF20ₑ + β₃ Cₑ + γ Xₑ + εₑ</div>
-<p>S는 유사 미발동 사건의 스프레드 변화에서 실제 사건의 변화를 뺀 값입니다. β₂가 음수라면 가설과 부합합니다. 현재 충격의 크기·확산도와 기존 시장 위험을 통제합니다. 이 페이지는 설명변수의 변이를 측정했고 S와 β₂는 아직 추정하지 않았습니다.</p>
-<h3>③ 식별과 반증 계획</h3>
-<p>선물 틱으로 5%에 근접하거나 60초 직전 이탈한 미발동 사건을 찾습니다. 이탈 자체가 가격 회복일 수 있어 대조군별 결과를 분리합니다. 사전 가격 경로와 시간대를 맞추고 실제 발동 여부 × 발동 전후 × 과거 집중 경험의 삼중차분을 추정합니다. 사전 추세·가상 시각·거래일 블록 재표집을 확인합니다.</p>
-<p>2008년과 2020년은 당시 상위 기업과 제도에 맞춰 시기 내부에서 비교합니다. 발동 간격에 따른 반응 회복과 투자자별 주문 변화를 확인해야 합리적 학습, 거래 지연, 습관화를 구분할 수 있습니다.</p>
+<div class="scroll"><table><thead><tr><th>발동일 ↓</th><th>시각 KST</th><th>제한</th><th>선물 %</th><th>W %</th><th>C %</th><th>E %p</th><th>F20</th><th>CF20</th><th>EF20</th><th>출처</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">날짜를 누르면 두 종목과 상세 수치를 확인할 수 있습니다. 표의 집중도는 시가 기준입니다. †는 같은 날 주식시장 CB가 발생한 경우입니다. 대시는 미확인 값이며, 분까지만 확인되는 공시는 초를 임의로 채우지 않았습니다.</p></section>
+<section id="design"><p class="eyebrow">03　 /　 RESEARCH DESIGN</p><h2>초과 집중도 모형과 용어 정의</h2>
+<p>사이드카는 선물이 기준가격 대비 한 방향으로 5% 이상 움직인 상태가 1분간 지속될 때 해당 방향의 프로그램매매 호가 효력을 5분간 정지하는 장치입니다. 어떤 기업이 평소에 지수에서 큰 비중을 차지하는 것과 특정 날 충격을 주도하는 것은 구분해야 합니다.</p>
+<dl><dt>W · 상위 두 종목의 평소 비중</dt><dd>전일 시가총액 기준 1·2위 기업의 합산 비중입니다. 2008년은 삼성전자·POSCO, 2020년과 2026년은 삼성전자·SK하이닉스입니다.</dd>
+<dt>C · 당일 충격 집중도</dt><dd>각 종목의 전일 비중에 전일 종가 대비 시가 수익률을 곱합니다. 매수 발동이면 양의 기여분, 매도 발동이면 음의 기여분의 절댓값만 모읍니다. 이 합에서 두 기업이 차지하는 몫이 C입니다. 0~1로 기록합니다.</dd>
+<dt>E · 초과 집중도 = C − W</dt><dd>두 기업의 기여가 시가총액 비중을 얼마나 웃돌았는지 측정합니다. 예를 들어 W가 40%이고 C가 55%이면 E는 +0.15, 즉 +15%p입니다. 음수는 두 기업의 기여가 비중보다 작았다는 뜻입니다.</dd>
+<dt>F20 · 과거 발동 횟수</dt><dd>현재 사건을 제외한 직전 20거래일의 코스피 사이드카 횟수입니다. 매수·매도 모두 셉니다. 숫자 20은 관측 기간이며 F는 횟수를 뜻합니다.</dd>
+<dt>CF20 · 누적 집중도 = Σ C</dt><dd>같은 기간에 발동한 사건의 C를 더한 값입니다. 0.55와 0.60 두 건이면 F20은 2, CF20은 1.15입니다.</dd>
+<dt>EF20 · 누적 초과 집중도 = Σ E = CF20 − Σ W</dt><dd>두 사건의 W가 각각 0.40, 0.50이면 EF20은 0.15 + 0.10 = 0.25입니다. 합계이므로 1을 넘거나 음수가 될 수 있습니다. 과거 발동이 없으면 세 누적 변수 모두 0입니다.</dd>
+<dt>동조율 · 시장 전반으로 퍼진 정도</dt><dd>시가 수익률 부호가 발동 방향과 같은 종목 수를 분석 종목 수로 나눈 비율입니다. 집중도와 별도로 현재 충격의 범위를 측정합니다.</dd></dl>
+<h3>첫 번째 검정 · 과거 경험이 다음 규제의 효과를 바꾸는가</h3>
+<div class="eq">Sₑ = α<sub>연도 × F20</sub> + β EF20ₑ + δ Eₑ + γ Xₑ + εₑ</div>
+<p>S는 유사한 미발동 사건의 호가스프레드 전후 변화에서 실제 발동 사건의 변화를 뺀 값입니다. S가 클수록 발동 뒤 상대적으로 거래비용이 낮아집니다. 같은 연도·횟수 안에서 EF20이 높을수록 S가 작아지는지(β &lt; 0) 검정합니다. 현재 초과 집중도 E와 시장 확산도, 발동 전 변동성, 시간대, 방향을 구분합니다.</p>
+<p>EF20은 과거 시가총액 비중의 합을 뺀 값입니다. CF20·EF20·ΣW를 동시에 넣으면 완전한 선형관계가 생깁니다. ΣW를 통제하는 모형에서 CF20을 EF20으로 치환하는 것만으로는 식별이 개선되지 않습니다. E는 위험의 크기나 투자자 심리를 직접 측정하지 않습니다.</p>
+<h3>두 번째 검정 · 다른 기업이 부담하는 거래비용</h3>
+<p>충격 산업에 대한 사전 민감도가 낮은 기업을 대상으로 평소 프로그램매매 의존도에 따라 스프레드와 호가잔량이 어떻게 달라지는지 확인합니다. 기업별 거래 제한 비용과 충격 전염 차단 효과가 반대로 작용할 수 있습니다.</p>
+<h3>아직 필요한 식별 단계</h3>
+<p>선물 틱에서 5% 기준에 근접한 사건과 60초 직전 이탈한 사건을 별도로 뽑고, 발동 전 경로·동조율·유동성을 맞춥니다. 실제 발동 여부 × 전후 × EF20 상호작용에 하위항을 포함한 삼중차분을 추정합니다. 반전 편향을 확인하기 위해 사전 추세와 가상 시각을 검정하고 겹친 관측창은 거래일 블록 단위로 재표집합니다. 과거 노출의 내생성은 여전히 남습니다.</p>
+<p>현재는 시가를 사용해 비교 가능성만 평가했습니다. 최초 체결은 발동보다 늦을 수도 있고, 종가는 사후 정보입니다. 실제 5분간의 안정화 효과와 개인의 경보 피로는 추정하지 않았습니다. 주문 반응과 휴지기 이후 회복을 확인해야 합리적 학습과 습관화를 구분할 수 있습니다.</p>
 <details><summary>관련 문헌과 차별점</summary>
 <ul><li><a href="https://www.nber.org/papers/w15286">Gabaix (2011)</a>의 대기업 충격과 총량 변동을 지수 기반 규제에 연결합니다.</li><li><a href="https://www.imes.boj.or.jp/en/conference/cbrc/cbrc-16.pdf">Goldstein 등 (1998)</a>의 반복 발동 논의와 <a href="https://pubmed.ncbi.nlm.nih.gov/7498189/">Bliss 등 (1995)</a>의 경보 신뢰도 실험을 토대로 같은 빈도에서 경보의 구성을 구별합니다.</li><li><a href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001400489">김준석·장욱 (2009)</a>의 위기 중 안정화 효과와 <a href="https://doi.org/10.1002/fut.22056">Eom 등 (2020)</a>의 거래 불균형 연구를 함께 검토합니다.</li><li><a href="https://www.bankofengland.co.uk/working-paper/2018/the-cross-sectional-spillovers-of-single-stock-circuit-breakers">Brugler 등 (2018)</a>의 근접 미발동 비교를 참고해 다른 종목의 유동성 개선 가능성도 검정합니다.</li></ul></details></section>
-<section id="files"><p class="eyebrow">04 &nbsp; / &nbsp; DATA &amp; REPLICATION</p><h2>수집 과정과 재현 자료</h2>
-<ol><li><a href="https://kind.krx.co.kr/disclosure/details.do?method=searchDetailsMain">KIND 상세검색</a>에서 ‘유가증권시장매’로 2025년 11월부터 조회했습니다. 88건 중 전년도 1건과 CB 발동·해제 22건을 분리하고 65건의 원문 날짜·방향·가격 변화를 대조했습니다.</li>
-<li>매 발동일 <a href="https://www.aceetf.co.kr/fund/KR5101877748">ACE 200</a> 설정 바스켓에서 선물을 제외한 197~199개 주식 평가액을 합계 1로 환산했습니다. 이 값은 실제 지수 비중의 대체치입니다. <a href="https://finance.naver.com/item/main.naver?code=005930">네이버 증권</a> 일봉을 결합하고 코스피와 코스피200의 거래일을 대조했습니다.</li>
-<li>종목별 비중과 수익률을 곱한 뒤 발동 방향과 일치하는 기여분만 더합니다. 그 합에서 삼성전자·SK하이닉스가 차지하는 몫이 C입니다. 직전 20거래일에 발생한 C의 합이 CF20입니다. 당일은 제외합니다.</li></ol>
-<p>개별 종목의 최초 체결 시각은 일봉에서 확인할 수 없습니다. 시가는 발동 순간과 시차가 있으며 종가는 사후 정보입니다. 이 자료로 발동 원인, 5분간의 규제 효과 또는 개인의 심리 변화를 확정할 수 없습니다.</p>
-<p class="links"><a href="events.csv" download>발동 65건 CSV</a><a href="pairs.csv" download>비교쌍 CSV</a><a href="sidecar.sqlite" download>SQLite</a><a href="replication.zip" download>코드·변수 사전 ZIP</a></p></section>
+<section id="files"><p class="eyebrow">04　 /　 DATA &amp; REPLICATION</p><h2>자료 출처와 재현</h2>
+<p><a href="https://kind.krx.co.kr/disclosure/details.do?method=searchDetailsMain">KIND</a>의 2008년 검색 결과 25건 중 9월 8일은 <a href="https://kind.krx.co.kr/external/2008/09/08/000102/20080908000295/99313.htm">정정본</a>만 남겼습니다. 한국거래소 <a href="https://www.newswire.co.kr/newsRead.php?no=312779">1월 22일</a> 및 <a href="https://www.newswire.co.kr/newsRead.php?no=369270">11월 5일</a> 발표를 보완해 26건으로 맞췄습니다. 당시 선물 등락률 5건은 미확인으로 남겼습니다. 2020년 7건과 2026년 65건은 KIND 원문을 연결했습니다. <a href="https://www.newswire.co.kr/newsRead.php?no=369792">2008년 11월 13일</a>은 10시 개장으로 처리했습니다.</p>
+<p>과거 ACE 200 구성 자료의 공개 조회가 비어 있어 <a href="https://github.com/FinanceData/marcap/tree/a1ee0c589868396c1245e131afe94097cdfc5eee/data">FinanceData 시가총액 자료</a>와 네이버 코스피200 일봉을 사용했습니다. 종목코드 끝이 0인 코스피 종목 중 전일 시가총액 상위 200개를 선정했습니다. 시가·종가와 거래량이 양수인 종목을 남기고 전일 대비 절대 수익률이 30.2%를 넘으면 제외해 가중치를 다시 계산했습니다. 사건별 198~200개 종목이며 실제 코스피200 편입·유동주식 비중과 다릅니다.</p>
+<p class="links"><a href="history.csv" download>사건 98건 CSV</a><a href="within_pairs.csv" download>발동일 비교쌍</a><a href="spot_screen.csv" download>현물 후보 3% 이상</a><a href="diagnostics.csv" download>모형 진단</a><a href="panel.sqlite" download>SQLite</a><a href="panel.zip" download>자료·코드 ZIP</a></p>
+<p class="muted">ZIP의 method.txt에 변수 사전과 재현 절차가 있습니다. <a href="2026.html">첫 번째 연구 노트</a>의 events.csv와 sidecar.sqlite는 기존 ACE 200 기준을 유지합니다.</p></section>
 <footer><a href="../tabs/projects.html">← Projects</a>　<a href="../research/work.html">Research</a>　<a href="#">맨 위로 ↑</a></footer>
-</main><script src="events.js"></script><script src="app.js"></script>
-</html>
+</main><script src="history.js"></script><script src="panel.js"></script></html>
