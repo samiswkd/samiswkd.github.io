@@ -31,15 +31,6 @@ page_data:
   list:
 
     - type: id_contest
-      project_name: "정치적 압력, 중앙은행의 대응과 금융시장"
-      project_excerpt: "한국은행 본점 이전 논쟁의 보도 시각과 원·달러 및 국고채 금리 변화를 분석합니다."
-      project_url: "/bok/"
-      project_label: "연구 사이트와 파일럿 보기"
-      date: "2026-12-30"
-      post: |
-        [연구 사이트와 파일럿 보기](/bok/pilot.html)
-
-    - type: id_contest
       project_name: "지수 집중과 반복되는 사이드카"
       project_excerpt: "2008·2020·2026년 코스피 사이드카 98건으로 초과 집중도와 경보 피로의 관계를 검토합니다."
       project_url: "/sidecar/"
