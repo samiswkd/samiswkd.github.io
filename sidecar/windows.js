@@ -15,7 +15,7 @@
       const set = [picker.value,...links.filter(m => m.event_date === picker.value).map(m => m.comparison_date)]
       el('matchedDates').innerHTML = set.map((date,i) => {
         const d = days.get(date)
-        const vals = [i?'미발동':'발동',date,num(d.gap),num(d.prior_vol20),d.F20,...[d.EF5,d.EF10,d.EF20,d.pre,d.next,d.next-d.pre].map(num)]
+        const vals = [i?studyText('미발동', 'Control'):studyText('발동', 'Trigger'),date,num(d.gap),num(d.prior_vol20),d.F20,...[d.EF5,d.EF10,d.EF20,d.pre,d.next,d.next-d.pre].map(num)]
         return '<tr class="'+(i?'':'chosen')+'"><td>'+vals.join('</td><td>')+'</td></tr>'
       }).join('')
     }
@@ -27,10 +27,10 @@
     const match = d => d.sample === sample && d.outcome === outcome
     const rows = study.estimates.filter(d => match(d) && d.model === model).sort((a,b) => a.window-b.window)
     const bands = model === 'bands'
-    const labels = bands ? ['1~5일','6~10일','11~20일'] : ['5일','10일','20일']
+    const labels = bands ? [studyText('1~5일', '1~5 days'),studyText('6~10일', '6~10 days'),studyText('11~20일', '11~20 days')] : [studyText('5일', '5 days'),studyText('10일', '10 days'),studyText('20일', '20 days')]
     const p = test => prob(study.joint.find(d => match(d) && d.test === (bands?'bands_':'')+test).p)
     const info = study.samples.find(d => d.sample === sample)
-    el('tests').textContent = '발동 '+info.treated+'일 · 미발동 '+info.control+'일 ('+info.pairs+'쌍, 가중치 기준 유효 대조군 '+info.ess.toFixed(1)+'일) ｜ 세 계수가 같다는 검정 p '+p('equal')+'　세 계수가 모두 0이라는 검정 p '+p('zero')
+    el('tests').textContent = studyText('발동 ', 'Trigger ')+info.treated+studyText('일 · 미발동 ', ' days · Control ')+info.control+studyText('일 (', ' days (')+info.pairs+studyText('쌍, 가중치 기준 유효 대조군 ', ' pairs, effective weighted control sample: ')+info.ess.toFixed(1)+studyText('일) ｜ 세 계수가 같다는 검정 p ', ' days) ｜ Equal coefficients: p ')+p('equal')+studyText('　세 계수가 모두 0이라는 검정 p ', '　All coefficients zero: p ')+p('zero')
     el('effectsRows').innerHTML = rows.map((d,i) => '<tr><td>'+labels[i]+'</td><td>'+num(d.slope)+'</td><td>['+num(d.low)+', '+num(d.high)+']</td><td>'+prob(d.p)+'</td></tr>').join('')
     const w = Math.max(260,el('intervals').clientWidth), center = (w+48)/2
     const limit = Math.ceil(2*Math.max(...rows.flatMap(d => [Math.abs(d.low),Math.abs(d.high)])))/2

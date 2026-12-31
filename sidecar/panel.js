@@ -1,8 +1,12 @@
+function companyName(name) {
+  const names = {'삼성전자':'Samsung Electronics', 'SK하이닉스':'SK hynix'};
+  return studyText(name, names[name] || name);
+}
 const $=id=>document.getElementById(id), f=(v,n=3)=>v==null?'—':v.toFixed(n)
-const label=d=>d.side==='Buy'?'매수':'매도'
-const link=d=>'<a href="'+d.source+'" target="_blank" rel="noopener">원문 ↗</a>'
+const label=d=>d.side==='Buy'?studyText('매수', 'Buy'):studyText('매도', 'Sell')
+const link=d=>'<a href="'+d.source+studyText('" target="_blank" rel="noopener">원문 ↗</a>', '" target="_blank" rel="noopener">Notice ↗</a>')
 const tr=values=>values.map(v=>'<td>'+v+'</td>').join('')
-$('pairRows').innerHTML=matched.map(d=>'<tr>'+tr([d.a,d.b,d.F20,f(d.delta_CF),f(d.delta_EF),d.consistent?'예':'아니요'])+'</tr>').join('')
+$('pairRows').innerHTML=matched.map(d=>'<tr>'+tr([d.a,d.b,d.F20,f(d.delta_CF),f(d.delta_EF),d.consistent?studyText('예', 'Yes'):studyText('아니요', 'No')])+'</tr>').join('')
 function paint(){
  const w=$('fig').clientWidth,h=w<500?254:310
  const key=$('price').value+'_'+$('measure').value
@@ -24,7 +28,7 @@ function paint(){
  $('fig').innerHTML=svg+'</svg>'
  function hint(i){
   const d=panel[i]
-  $('hint').innerHTML='<b>'+d.date+' '+label(d)+'</b>　F20 '+d.F20+'회　'+$('measure').value+' '+f(d[key])+($('demean').checked?'　편차 '+f(values[i]):'')+'　'+link(d)
+  $('hint').innerHTML='<b>'+d.date+' '+label(d)+'</b>　F20 '+d.F20+studyText('회　', ' triggers　')+$('measure').value+' '+f(d[key])+($('demean').checked?studyText('　편차 ', '　Deviation ')+f(values[i]):'')+'　'+link(d)
  }
  $('fig').querySelectorAll('g').forEach(g=>{
   g.onmouseenter=g.onfocus=g.onclick=()=>hint(+g.dataset.idx)
@@ -34,11 +38,11 @@ function paint(){
 }
 function render(){
  const a=panel.filter(e=>(!$('year').value||e.year==$('year').value)&&(!$('side').value||e.side===$('side').value)&&(!$('early').checked||e.early)).reverse()
- $('count').textContent=a.length+' / 98건'
+ $('count').textContent=a.length+studyText(' / 98건', ' / 98 events')
  $('rows').innerHTML=a.map(e=>'<tr>'+tr(['<button>'+e.date+(e.cb_day?' †':'')+'</button>',e.kst,label(e),f(e.futures_pct,2),f(100*e.W,1),f(100*e.open_C,1),f(100*e.open_E,1),e.F20,f(e.open_CF20),f(e.open_EF20),link(e)])+'</tr>').join('')
  function show(i){
   const d=a[i]
-  $('detail').innerHTML=d?'<b>'+d.date+'　'+d.kst+'　'+label(d)+'</b>　'+link(d)+(d.press&&d.source!==d.press?'　<a href="'+d.press+'">거래소 발표 ↗</a>':'')+'<br>'+d.leader1+' '+f(d.open_leader1_pct,2)+'% · '+d.leader2+' '+f(d.open_leader2_pct,2)+'%<br>바스켓 '+f(d.open_basket_pct,2)+'% · 두 기업 제외 '+f(d.open_ex2_pct,2)+'% · 동조율 '+f(d.open_breadth_pct,1)+'%<br>누적 초과 집중도 '+f(d.open_EF20)+' · 현재 E '+f(d.open_E)+(d.open_ok?'':'<br>시가와 발동 방향이 다릅니다.'):'조건에 맞는 사건이 없습니다.'
+  $('detail').innerHTML=d?'<b>'+d.date+'　'+d.kst+'　'+label(d)+'</b>　'+link(d)+(d.press&&d.source!==d.press?'　<a href="'+d.press+studyText('">거래소 발표 ↗</a>', '">Exchange release ↗</a>'):'')+'<br>'+companyName(d.leader1)+' '+f(d.open_leader1_pct,2)+'% · '+companyName(d.leader2)+' '+f(d.open_leader2_pct,2)+studyText('%<br>바스켓 ', '%<br>basket ')+f(d.open_basket_pct,2)+studyText('% · 두 기업 제외 ', '% · Excluding both leaders ')+f(d.open_ex2_pct,2)+studyText('% · 동조율 ', '% · Breadth ')+f(d.open_breadth_pct,1)+studyText('%<br>누적 초과 집중도 ', '%<br>Cumulative excess concentration ')+f(d.open_EF20)+studyText(' · 현재 E ', ' · Current E ')+f(d.open_E)+(d.open_ok?'':studyText('<br>시가와 발동 방향이 다릅니다.', '<br>Opening move is opposite to the trigger.')):studyText('조건에 맞는 사건이 없습니다.', 'No events match these filters.')
   Array.from($('rows').children).forEach((t,k)=>t.classList.toggle('chosen',k===i))
  }
  $('rows').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));show(0)

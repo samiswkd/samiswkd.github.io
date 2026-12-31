@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Giants Cry Wolf · KOSPI sidecar study | Seunghoon Lee</title>
+<link rel="stylesheet" href="../research/profile.css">
+<style>
+body{word-break:keep-all;overflow-wrap:anywhere;color:#172c40;line-height:1.74}
+main{max-width:880px}section{margin-top:54px;border-top:1px solid #becbd5;padding-top:23px}h1{font-size:clamp(36px,6vw,60px);color:#173352}h2{font:600 23px/1.4 Arial,sans-serif;letter-spacing:-.035em}h3{margin:20px 0 10px}p{max-width:780px}
+small,.muted,figcaption{color:#516475;font-size:14px}b{color:#15385c}.eyebrow{font:600 12px/1.6 Arial;letter-spacing:.13em;color:#476888;margin-bottom:14px}
+.lead{font-size:19px;margin:16px 0 24px}.chart{margin:26px 0}svg{width:100%;display:block;overflow:visible}svg text{fill:#587082;font:13px Arial}
+.controls,.key,.stats{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}.key{font-size:14px}.stats{border-block:1px solid #b4c2cd;padding:14px 0;margin-top:24px;justify-content:space-between;gap:12px}.stats strong{font:36px Georgia;display:block}.stats span{font-size:14px;color:#455c70}.buy{color:#b4442b}.sell{color:#175e9d}
+select,button{padding:7px 10px;background:white;border:1px solid #c0cad3;border-radius:4px;color:#173352;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button:focus-visible{background:#edf3f9}td button{padding:0;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.readout{background:#f1f5f7;padding:16px 18px;border-left:3px solid #316187;margin:15px 0;font-size:15px}
+.scroll{overflow:auto;margin:12px 0;max-height:455px}table{border-collapse:collapse;width:100%;white-space:nowrap;font:14px/1.6 Arial;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #dee5eb;padding:9px 8px}th{position:sticky;top:0;background:#f1f5f7}td:first-child,th:first-child{text-align:left}
+tr:hover,tr.chosen{background:#ebf3f8}summary{cursor:pointer;color:#294e7c;font-weight:bold;margin:16px 0}.eq{font:italic 20px/1.6 Georgia;color:#1e4365;margin:15px 0}li{margin-bottom:9px}figure{margin:20px 0}footer{margin:48px 0 0;border-top:1px solid #ccc;padding-top:18px}
+@media(max-width:600px){.stats>div{width:46%}.lead{font-size:17px}section{margin-top:36px}.controls{gap:8px}.name span{display:none}svg text{font-size:12px}nav{flex-wrap:wrap}}
+.study-language{display:flex;justify-content:flex-end;gap:3px;margin:0 0 18px}.study-language a{font-size:14px;padding:4px 12px;border:1px solid #9baebe;border-radius:4px;text-decoration:none}.study-language [aria-current]{background:#173352;color:white}</style>
+<header><div class="masthead"><a class="name" href="../research/">Seunghoon Lee <span>Research</span></a><nav><a href="#pilot">파일럿</a><a href="#data">발동 기록</a><a href="#design">연구 설계</a><a href="#files">자료</a></nav></div></header>
+<main><div class="study-language" role="group" aria-label="언어 선택"><a lang="en" hreflang="en" href="2026.html">English</a><a lang="ko" hreflang="ko" href="2026-ko.html" aria-current="true">한국어</a></div><p><a href="index-ko.html">← 3개 연도 통합 분석과 용어 정의</a></p>
+<p class="eyebrow">KOREA · MARKET MICROSTRUCTURE &nbsp; / &nbsp; RESEARCH NOTE 01</p>
+<h1>When Giants Cry&nbsp;Wolf</h1>
+<p class="lead">삼성전자와 SK하이닉스가 지수를 움직여 사이드카가 자주 발동되면, 다음에 시장 전체가 흔들릴 때 경고의 효과가 약해질까?</p>
+<p class="muted">2026. 1. 1. – 12. 29. 장 마감 · 유가증권시장 · 공개자료 파일럿</p>
+<div class="stats"><div><strong>65</strong><span>KRX 발동 공시</span></div><div><strong class="buy">30</strong><span>매수 제한</span></div><div><strong class="sell">35</strong><span>매도 제한</span></div><div><strong>25</strong><span>09시 11분 이전</span></div></div>
+<figure><div id="timeline"></div><figcaption>발동 당시 공시된 선물 등락률(%) · 위쪽은 매수, 아래쪽은 매도 제한입니다. 막대를 선택하면 아래에서 해당 공시를 볼 수 있습니다.</figcaption></figure>
+<p><b>예비 결론</b>　같은 횟수로 발동된 사례 사이에도 과거 충격의 구성은 달랐습니다. 하지만 횟수를 고정하면 누적 집중도 분산의 1.51%만 남았습니다. 이 자료로는 경보 피로의 크기나 방향을 판정하기 어렵습니다.</p>
+<details lang="en"><summary>English abstract</summary><p>This pilot links 65 KOSPI sidecar notices through December 29, 2026 to dated ACE 200 equity baskets and opening returns. Only 1.51% of the variance in cumulative two-stock concentration remains within exact prior alert counts. Seven pairs survive the comparison filters. These diagnostics assess support for a future study of warning fatigue. Opening prices cannot establish what triggered an intraday intervention or how investors responded.</p></details>
+<section id="pilot"><p class="eyebrow">01 &nbsp; / &nbsp; COMMON SUPPORT</p><h2>발동 횟수가 같을 때, 과거 충격은 얼마나 달랐나</h2>
+<p>가로축은 직전 20거래일의 발동 횟수 F20입니다. 세로축은 그때마다 발동 방향으로 움직인 종목들의 가중 기여분 중 두 기업이 차지한 비율을 더한 CF20입니다. 같은 세로줄의 점을 비교하세요.</p>
+<div class="controls"><select id="mode" aria-label="세로축"><option value="raw">누적 집중도 CF20</option><option value="within">같은 횟수 그룹의 평균 대비 편차</option></select><select id="basis" aria-label="가격 기준"><option value="open">시가 기준</option><option value="close">종가 기준 · 사후 비교</option></select><span class="key"><b class="buy">● 매수</b><b class="sell">● 매도</b></span></div>
+<figure><div id="scatter"></div><figcaption id="caption"></figcaption></figure>
+<div class="readout" id="readout" aria-live="polite"></div>
+<h3>비교 가능한 사건을 좁혀 가면</h3>
+<div id="funnel"></div>
+<p class="muted">쌍은 같은 발동 횟수를 경험한 두 발동일입니다. 사건을 중복 사용하며 미발동 대조군이 아닙니다. 20거래일 간격은 각 쌍 안에서 두 과거 관측창이 겹치지 않게 합니다.</p>
+<label>조건을 통과한 사례 <select id="pair"></select></label><div id="compare" class="scroll"></div>
+<p>7쌍 중 5쌍은 시가 기준 CF20 차이가 0.5 이상입니다. 두 사건과 각 과거 관측창에서 시가 바스켓의 방향이 발동 방향과 다른 사례를 제외하면 6쌍, 그중 0.5 이상은 4쌍입니다. 0.5는 탐색용 기준입니다.</p>
+<details><summary>민감도와 표본 제약</summary>
+<p>발동 횟수별 평균을 빼고 남은 제곱합을 전체 제곱합으로 나눴습니다. 시가 기준 F20과 CF20의 상관계수는 0.990, 그룹 내 편차의 표준편차는 0.340입니다. 월·방향·시간대·선물 등락률 절댓값·직전 변동성·CB 발생일을 추가로 통제하면 잔차 표준편차는 0.123입니다. 표본이 작아 통제변수 추가로 변이를 지나치게 제거할 수 있습니다.</p>
+<p>기간을 5·10·20·40·60거래일로 바꾸면 잔여 분산 비율은 7.68%, 3.42%, 1.51%, 0.59%, 0.81%입니다. 60일은 전년도 발동 이력 때문에 첫 사건을 제외했습니다. 종가로 다시 계산한 20일 비율은 2.24%입니다.</p>
+<p>시가와 종가의 사건별 집중도 상관은 0.261입니다. 4월 2일, 7월 29일, 12월 4일은 시가 바스켓 방향이 발동과 반대였습니다. 이 사건과 이전 20일에 이들을 포함한 사례를 빼면 54건에서 1.12%가 남습니다. 실제 발동 직전 자료로 재검증해야 합니다.</p></details></section>
+<section id="data"><p class="eyebrow">02 &nbsp; / &nbsp; EVENT REGISTER</p><h2>발동 기록과 공시 원문</h2>
+<p>날짜를 선택하면 두 기업의 기여도와 나머지 종목 수익률을 볼 수 있습니다. 선물 등락률과 시각은 KRX 공시값이며 주식 수익률은 전일 종가 대비 시가입니다.</p>
+<div class="controls"><select id="direction" aria-label="방향"><option value="">매수·매도 전체</option><option value="Buy">매수</option><option value="Sell">매도</option></select><select id="month" aria-label="월"><option value="">전체 월</option></select><label><input type="checkbox" id="early"> 09:11 이전</label><span id="count"></span></div>
+<div class="readout" id="detail"></div>
+<div class="scroll"><table><thead><tr><th>발동일 ↓</th><th>시각 KST</th><th>제한</th><th>선물 %</th><th>집중도 %</th><th>동조율 %</th><th>F20</th><th>CF20</th><th>출처</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>† 같은 날 코스피 서킷브레이커 발동. 동시 발동을 의미하지 않습니다. 동조율은 발동 방향과 같은 방향으로 출발한 주식의 비율입니다.</small></section>
+<section id="design"><p><a href="index-ko.html#design">C · W · E · F · CF · EF 정의 및 확장 모형</a></p><p class="eyebrow">03 &nbsp; / &nbsp; RESEARCH DESIGN</p><h2>지수 집중이 다음 경보의 효과까지 바꿀까</h2>
+<p>선물이 기준가격에서 5% 이상 움직인 상태가 1분간 지속되면 해당 방향 프로그램매매 호가의 효력이 5분간 정지됩니다. 현물시장의 다른 거래는 계속됩니다. 소수 기업에 충격이 집중돼도 다른 기업이 거래 제한을 함께 경험할 수 있습니다.</p>
+<h3>① 당일의 규제 외부효과</h3>
+<p>사전에 추정한 반도체 민감도가 낮은 기업 중 프로그램매매 의존도가 높은 기업과 낮은 기업의 스프레드·호가잔량 변화를 비교합니다. 거래 제한 때문에 유동성이 악화되거나, 충격 전파가 차단돼 개선될 수 있습니다.</p>
+<h3>② 반복 노출과 향후 안정화 효과</h3>
+<p>현재 충격이 여러 업종에 퍼진 사건에서 과거 발동 횟수가 같은데도 두 기업의 과거 기여가 클수록 규제의 추가 안정화 효과가 약해지는지 검정합니다. 집중 충격도 실제 위기로 번질 수 있어 오경보로 분류하지 않습니다.</p>
+<div class="eq">Sₑ = α + β₁ F20ₑ + β₂ CF20ₑ + β₃ Cₑ + γ Xₑ + εₑ</div>
+<p>S는 유사 미발동 사건의 스프레드 변화에서 실제 사건의 변화를 뺀 값입니다. β₂가 음수라면 가설과 부합합니다. 현재 충격의 크기·확산도와 기존 시장 위험을 통제합니다. 이 페이지는 설명변수의 변이를 측정했고 S와 β₂는 아직 추정하지 않았습니다.</p>
+<h3>③ 식별과 반증 계획</h3>
+<p>선물 틱으로 5%에 근접하거나 60초 직전 이탈한 미발동 사건을 찾습니다. 이탈 자체가 가격 회복일 수 있어 대조군별 결과를 분리합니다. 사전 가격 경로와 시간대를 맞추고 실제 발동 여부 × 발동 전후 × 과거 집중 경험의 삼중차분을 추정합니다. 사전 추세·가상 시각·거래일 블록 재표집을 확인합니다.</p>
+<p>2008년과 2020년은 당시 상위 기업과 제도에 맞춰 시기 내부에서 비교합니다. 발동 간격에 따른 반응 회복과 투자자별 주문 변화를 확인해야 합리적 학습, 거래 지연, 습관화를 구분할 수 있습니다.</p>
+<details><summary>관련 문헌과 차별점</summary>
+<ul><li><a href="https://www.nber.org/papers/w15286">Gabaix (2011)</a>의 대기업 충격과 총량 변동을 지수 기반 규제에 연결합니다.</li><li><a href="https://www.imes.boj.or.jp/en/conference/cbrc/cbrc-16.pdf">Goldstein 등 (1998)</a>의 반복 발동 논의와 <a href="https://pubmed.ncbi.nlm.nih.gov/7498189/">Bliss 등 (1995)</a>의 경보 신뢰도 실험을 토대로 같은 빈도에서 경보의 구성을 구별합니다.</li><li><a href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001400489">김준석·장욱 (2009)</a>의 위기 중 안정화 효과와 <a href="https://doi.org/10.1002/fut.22056">Eom 등 (2020)</a>의 거래 불균형 연구를 함께 검토합니다.</li><li><a href="https://www.bankofengland.co.uk/working-paper/2018/the-cross-sectional-spillovers-of-single-stock-circuit-breakers">Brugler 등 (2018)</a>의 근접 미발동 비교를 참고해 다른 종목의 유동성 개선 가능성도 검정합니다.</li></ul></details></section>
+<section id="files"><p class="eyebrow">04 &nbsp; / &nbsp; DATA &amp; REPLICATION</p><h2>수집 과정과 재현 자료</h2>
+<ol><li><a href="https://kind.krx.co.kr/disclosure/details.do?method=searchDetailsMain">KIND 상세검색</a>에서 ‘유가증권시장매’로 2025년 11월부터 조회했습니다. 88건 중 전년도 1건과 CB 발동·해제 22건을 분리하고 65건의 원문 날짜·방향·가격 변화를 대조했습니다.</li>
+<li>매 발동일 <a href="https://www.aceetf.co.kr/fund/KR5101877748">ACE 200</a> 설정 바스켓에서 선물을 제외한 197~199개 주식 평가액을 합계 1로 환산했습니다. 이 값은 실제 지수 비중의 대체치입니다. <a href="https://finance.naver.com/item/main.naver?code=005930">네이버 증권</a> 일봉을 결합하고 코스피와 코스피200의 거래일을 대조했습니다.</li>
+<li>종목별 비중과 수익률을 곱한 뒤 발동 방향과 일치하는 기여분만 더합니다. 그 합에서 삼성전자·SK하이닉스가 차지하는 몫이 C입니다. 직전 20거래일에 발생한 C의 합이 CF20입니다. 당일은 제외합니다.</li></ol>
+<p>개별 종목의 최초 체결 시각은 일봉에서 확인할 수 없습니다. 시가는 발동 순간과 시차가 있으며 종가는 사후 정보입니다. 이 자료로 발동 원인, 5분간의 규제 효과 또는 개인의 심리 변화를 확정할 수 없습니다.</p>
+<p class="links"><a href="events.csv" download>발동 65건 CSV</a><a href="pairs.csv" download>비교쌍 CSV</a><a href="sidecar.sqlite" download>SQLite</a><a href="replication.zip" download>코드·변수 사전 ZIP</a></p></section>
+<footer><a href="../tabs/projects.html">← Projects</a>　<a href="../research/work.html">Research</a>　<a href="#">맨 위로 ↑</a></footer>
+</main><script src="language.js"></script><script src="events.js"></script><script src="app.js"></script>
+</html>
