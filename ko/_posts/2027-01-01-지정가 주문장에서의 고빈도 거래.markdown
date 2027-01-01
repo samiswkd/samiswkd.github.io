@@ -1,0 +1,29 @@
+---
+lng_pair: id_ko_11
+title: "High-frequency trading in a limit order book 내용 정리"
+author: "이승훈"
+category: 금융
+tags: [HFT, 고빈도 거래, 지정가 주문장, 시장조성, 시장 미시구조]
+comments_disable: false
+date: 2027-01-01 17:04:00 +0900
+---
+
+### 소개
+
+8페이지밖에 안 되지만, 이는 Quantitative Finance 학술지에 실린 정식 학술지에 게재된 연구 논문이다. 특히 금융공학과 시장미시구조 분야에 해당해서 한 번 맛보고 정리하고자 한다. 
+
+### 내용 정리
+
+
+1. 이 논문의 핵심은 지정가 주문 호가창에 대한 당시의 변화(전자 거래의 활성화로 호가창을 채우던 역할을 마켓메이커 뿐만 아니라 일반 개인도 가능하게 됨, 2006년임을 고려) 하에서 최적의 호가 제시 전략을 찾아보고자 하는 것이다.
+
+2. 기본적으로 딜러들은 호가 제시를 할 때 2가지 리스크에 직면하는데, 소유한 주식/포지션의 가치 변동이라는 inventory risk와 정보 비대칭으로 인한 asymmetric risk이다. 이 논문은 전자에 주목한다.
+
+3. 경제물리학(Econophysics)의 많은 선행연구들을 참고하는데 이 분야의 업적 중 하나는 지정가 주문 호가창의 통계적 특성을 밝힌 것이다. 구체적으로 optimal strategy of rational agents 대신 "zero intelligence" agents(여기서 zero intelligence란 '무지성'이란 뜻이 아니고 엄밀하게 효용함수에 따라 합리적 계산을 하지 않고 확률에 따라 의사결정을 하는, 보다 완화된 가정 하 의사결정을 하는 개인을 의미한다)를 통해서도 시장미시구조를 설명할 수 있다는 점이다.
+
+4. 이 논문에서는 'true price'가 market mid-price로 주어졌다고 가정한다. Mid-price란 최우선 매수 호가와 최우선 매도 호가의 산술평균을 의미한다. 선행연구와의 차이점은 딜러들이 수많은 시장 참여자 중 하나이며 reservation price에 따라 결정하고, true price는 외생적 변수로 수용한다고 가정하는 점이다.
+
+5. 
+
+
+
