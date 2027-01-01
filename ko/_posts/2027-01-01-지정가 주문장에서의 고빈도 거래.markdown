@@ -5,12 +5,15 @@ author: "이승훈"
 category: 금융
 tags: [HFT, 고빈도 거래, 지정가 주문장, 시장조성, 시장 미시구조]
 comments_disable: false
+img: "high-frequency-trading.jpg"
 date: 2027-01-01 17:04:00 +0900
 ---
 
 ### 소개
 
 8페이지밖에 안 되지만, 이는 Quantitative Finance 학술지에 실린 정식 학술지에 게재된 연구 논문이다. 특히 금융공학과 시장미시구조 분야에 해당해서 한 번 맛보고 정리하고자 한다. 
+
+[High-frequency trading in a limit order book](/assets/pdf/HighrequencyTrading.pdf)]
 
 ### 내용 정리
 
