@@ -69,7 +69,7 @@ search_engine_exclude: true
 [![그릭스준비.jpg](https://i.postimg.cc/RVfs8Mtx/2wol-geuligseujunbi.jpg)](https://postimg.cc/mtLy1WVm)<br>
 지금 봐도 모르는 그릭스 관련 발표도 준비하고 <br>
 
-[![서북.png](https://i.postimg.cc/ZKkj61QJ/2wol-seobughabgyeog.png)](https://postimg.cc/LhTzp0RW)<br>
+![서류.png](/assets/img/posts/2025-intern-email-redacted.png)<br>
 갑자기 인턴에 합격해서 출근하게 됐다. 스타트업에선 정말 모든 걸 처음부터 만들어야 하는구나 싶었다. <br>
 <!-- 역시 난 조금이라도 학술적인 일을 해야겠다고 깨달은 경험.. <br> -->
 
@@ -79,7 +79,7 @@ search_engine_exclude: true
 [![3월 mt.jpg](https://i.postimg.cc/QCMDmFCX/3wol-mt.jpg)](https://postimg.cc/ft11TTYF)<br>
 아랫기수랑 합쳐서 또 mt를 갔다. 뭘 한지는 기억이 안 나는데, 아침에 일어나보니 안개가 엄청 꼈던 것은 기억남. <br>
 
-[![수료증.avif](https://i.postimg.cc/V6L2Q384/3wol-seobugsulyojeung.avif)](https://postimg.cc/7CdKStbT)<br>
+![수료증.avif](/assets/img/posts/2025-intern-certificate-redacted.png)<br>
 최단기간 인턴을 끝내고 화려한 수료증 <br>
 
 [![한은.avif](https://i.postimg.cc/3JXMGjng/3wol-han-eunjunbi.avif)](https://postimg.cc/VdkHQty6)<br>
